@@ -241,7 +241,7 @@ export const fashionStoresMore: FashionStore[] = [
     tagline: 'European labels · boutique · Saliña',
     logoLabel: 'AF',
     logoColor: '#c9a227',
-    logoImg: `${base}fashion-media/logos/affaire-de-femmes-gold.png?v=20261128a`,
+    logoImg: `${base}fashion-media/logos/affaire-de-femmes-gold.png?v=20261129adf`,
     logoLarge: true,
     logoWide: true,
     venue: 'Saliña Galleries',
