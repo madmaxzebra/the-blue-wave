@@ -4,6 +4,7 @@ import { LogoImg } from '../components/LogoImg'
 import { ClaimPage } from '../components/community/ClaimPage'
 import { ReviewSection } from '../components/community/ReviewSection'
 import { PartnerGallery } from '../components/PartnerGallery'
+import { PartnerSocialReel } from '../components/PartnerSocialReel'
 import { applyOverrides, useOwnerContent } from '../lib/ownerContent'
 import './FashionStorePage.css'
 
@@ -46,6 +47,13 @@ export function FashionStorePage() {
         <p className="page__lead fashion-store__tagline">{store.tagline}</p>
       </header>
 
+      {store.socialReel ? (
+        <>
+          <p className="fashion-store__intro-top">{store.intro}</p>
+          <PartnerSocialReel reel={store.socialReel} partnerName={store.name} />
+        </>
+      ) : null}
+
       <figure className="fashion-store__hero">
         <img src={store.heroImg} alt={`${store.name} collection`} />
         <figcaption>
@@ -86,7 +94,7 @@ export function FashionStorePage() {
         <div>
           <p className="fashion-store__label">In store</p>
           {store.hideVisitHeading ? null : <h3>Visit {store.name}</h3>}
-          <p>{store.intro}</p>
+          {store.socialReel ? null : <p>{store.intro}</p>}
           {store.venue ? (
             <p className="fashion-store__location">
               <strong>{store.venue}</strong>

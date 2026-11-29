@@ -1,3 +1,5 @@
+import type { PartnerSocialReelData } from '../components/PartnerSocialReel'
+
 export type FashionLook = {
   img: string
   tag: string
@@ -69,6 +71,8 @@ export type FashionStore = {
   hideVisitHeading?: boolean
   /** Show the full cut-out person instead of cropping the photo */
   photoFit?: 'contain'
+  /** Embedded Instagram reel or Facebook video (shown under the page intro) */
+  socialReel?: PartnerSocialReelData
 }
 
 import { fashionStoresMore } from './fashionStoresMore'
@@ -206,6 +210,12 @@ export const fashionStores: FashionStore[] = [
     listBlurb: 'Women’s looks at Mambo, Sambil, and Saliña Galleries.',
     intro:
       'ONLY is a clothing store. Sambil’s store page calls it a denim shop for women, at units L-110 and L-112 by the Caracasbaai Entrance. Their Facebook page lists Saliña galleries 102, and their own posts name both Saliña Galleries and Sambil.',
+    socialReel: {
+      platform: 'instagram',
+      postRef: 'C7wpabrOJ-P',
+      watchUrl: 'https://www.instagram.com/reel/C7wpabrOJ-P/',
+      credit: 'From Mambo Beach Boulevard — ONLY & JACK&JONES at Mambo',
+    },
     hideVisitHeading: true,
     tagline: 'Denim · tops · women’s wear',
     logoLabel: 'ONLY',

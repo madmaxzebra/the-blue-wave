@@ -28,6 +28,16 @@
   gap: 0.55rem;
   margin-bottom: 1.15rem;
 }
+
+.fashion-store__intro-top {
+  margin: 0 0 1rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(232, 224, 210, 0.92);
+}
 .fashion-store__logo {
   width: min(72vw, 240px);
   height: auto;
