@@ -1,17 +1,18 @@
-Blue Holiday Wave website upload (latest: Blue Holidays welcome email + counter ~12.5k)
+Blue Holiday Wave website upload (latest: ONLY store Instagram reel under intro)
 
 File: holidayseason-upload.zip
-Built from the-blue-holiday-wave (main, commit 5bddb77) with BLUEHOST_BUILD=1
+Built from the-blue-holiday-wave on main (commit 0a78830).
 Goes to: thebluewavefans.com/holidayseason/
 
 Size is about 54 MB on disk.
+
+Download:
+https://github.com/madmaxzebra/the-blue-wave/raw/main/uploads/holidayseason-upload.zip
 
 Bluehost File Manager
 1. Open the folder public_html/holidayseason (website_cba6a5f5/holidayseason).
 2. Upload holidayseason-upload.zip, right-click it, Extract into this same folder, replace existing files.
 3. Keep the existing .htaccess in that folder if Bluehost asks.
-4. Check: api/send-welcome.php and api/subscriber-count.php are present, assets/ contains index-B8Vdx5sY.js.
-   Quick test: thebluewavefans.com/holidayseason/api/subscriber-count.php should show ~12556 (not 5267).
-5. Open thebluewavefans.com/holidayseason/ and hard refresh (Ctrl+F5).
-   Culinair: six new places first in the row (Green House and Lounge & Sportsbar are separate).
-   Partner pages: email link when we have a public address.
+4. Check: assets/ contains index-DDvVmT1I.js (new bundle = upload worked).
+5. Open thebluewavefans.com/holidayseason/fashion/only-curacao and hard refresh (Ctrl+F5).
+   You should see the intro text and the Instagram reel box under the ONLY logo.
