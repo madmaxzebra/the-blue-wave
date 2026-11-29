@@ -47,13 +47,6 @@ export function FashionStorePage() {
         <p className="page__lead fashion-store__tagline">{store.tagline}</p>
       </header>
 
-      {store.socialReel ? (
-        <>
-          <p className="fashion-store__intro-top">{store.intro}</p>
-          <PartnerSocialReel reel={store.socialReel} partnerName={store.name} />
-        </>
-      ) : null}
-
       <figure className="fashion-store__hero">
         <img src={store.heroImg} alt={`${store.name} collection`} />
         <figcaption>
@@ -94,7 +87,7 @@ export function FashionStorePage() {
         <div>
           <p className="fashion-store__label">In store</p>
           {store.hideVisitHeading ? null : <h3>Visit {store.name}</h3>}
-          {store.socialReel ? null : <p>{store.intro}</p>}
+          <p>{store.intro}</p>
           {store.venue ? (
             <p className="fashion-store__location">
               <strong>{store.venue}</strong>
@@ -184,6 +177,10 @@ export function FashionStorePage() {
       ) : null}
 
       <PartnerGallery photos={content[store.id]?.gallery} name={store.name} />
+
+      {store.socialReel ? (
+        <PartnerSocialReel reel={store.socialReel} partnerName={store.name} />
+      ) : null}
 
       <ClaimPage partnerId={store.id} partnerName={store.name} noun="store" />
       <ReviewSection partnerId={store.id} partnerName={store.name} />
