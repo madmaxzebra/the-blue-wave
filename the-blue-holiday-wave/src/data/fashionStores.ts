@@ -285,7 +285,7 @@ export const fashionStores: FashionStore[] = [
     tagline: 'Shoes & sneakers · clothing · Punda',
     logoLabel: 'MC',
     logoColor: '#c9a227',
-    logoImg: `${base}fashion-media/logos/mayas-clothing-gold.png?v=20261127logo`,
+    logoImg: `${base}fashion-media/logos/mayas-clothing-gold.png?v=20261129gold3d`,
     logoLarge: true,
     venue: 'Punda, Willemstad',
     address: 'Prinsenstraat 80, Punda, Willemstad, Curaçao',
