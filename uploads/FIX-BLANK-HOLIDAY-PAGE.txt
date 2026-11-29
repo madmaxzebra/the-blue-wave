@@ -2,14 +2,18 @@ WHY THE PAGE WAS BLANK (Nov 2026)
 Bluehost was opening an OLD index.php file. The big zip had already updated index.html,
 but the server still used index.php with wrong /assets/... paths.
 
-FAST FIX (about 30 seconds — no 54 MB zip)
-1. Bluehost File Manager → public_html/holidayseason/
-2. Download this tiny zip:
+BLUE SCREEN ONLY (gradient, no menu) — missing JavaScript file
+The index was fixed but the new app file was not uploaded.
+1. public_html/holidayseason/
+2. Upload this small zip (~130 KB):
+   https://github.com/madmaxzebra/the-blue-wave/raw/main/uploads/holidayseason-fix-missing-js.zip
+3. Extract into holidayseason (you must get a folder assets/ with index-5kvgd8xG.js inside).
+4. Hard refresh (Ctrl+F5).
+
+WHITE SCREEN — wrong index.php
+1. Upload:
    https://github.com/madmaxzebra/the-blue-wave/raw/main/uploads/holidayseason-fix-blank.zip
-3. Upload it there and Extract (replace files).
-   OR delete index.php manually, then upload only the new index.html from that zip.
-4. Open https://www.thebluewavefans.com/holidayseason/
-   If you see the wave site, it worked. Use Ctrl+F5 once.
+2. Extract, replace, Ctrl+F5.
 
 FULL SITE (when you want everything latest):
 https://github.com/madmaxzebra/the-blue-wave/raw/main/uploads/holidayseason-upload.zip
