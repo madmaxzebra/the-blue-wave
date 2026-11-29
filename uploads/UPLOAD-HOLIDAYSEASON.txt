@@ -1,21 +1,31 @@
-Blue Holiday Wave website upload (latest: Bluehost path fix + ONLY reel)
+Blue Holiday Wave — FULL upload zip (Nov 29, 2026)
+ONLY Instagram reel + Bluehost paths + index.php matches index.html
 
-File: holidayseason-upload.zip
-Built with BLUEHOST_BUILD=1 so scripts load from /holidayseason/ (not site root).
-Goes to: thebluewavefans.com/holidayseason/
+File: holidayseason-upload.zip (~54 MB)
 
-Size is about 54 MB on disk.
-
-Download:
+Download (use this link — fresh build each time we push):
 https://github.com/madmaxzebra/the-blue-wave/raw/main/uploads/holidayseason-upload.zip
 
-If the page is BLANK after upload → use the tiny fix first (see FIX-BLANK-HOLIDAY-PAGE.txt).
+Where it goes: thebluewavefans.com/holidayseason/
 
-Bluehost File Manager
-1. Open the folder public_html/holidayseason (website_cba6a5f5/holidayseason).
-2. Upload holidayseason-upload.zip, right-click it, Extract into this same folder, replace existing files.
-3. index.php and index.html must both exist and match (the zip sets both). Delete any old index.php if Extract skipped it.
-4. Check: assets/ contains index-5kvgd8xG.js (new bundle = upload worked).
-   index.html must say /holidayseason/assets/... not /assets/...
-5. Open thebluewavefans.com/holidayseason/fashion/only-curacao and hard refresh (Ctrl+F5).
-   You should see the intro text and the Instagram reel box under the ONLY logo.
+=== Bluehost — full replace (recommended) ===
+1. File Manager → public_html/holidayseason/
+2. (Optional but safer) Select everything INSIDE holidayseason, Delete — keeps the folder, clears old JS.
+   Do NOT delete parent public_html. Skip if you are not sure; replace on extract still works.
+3. Upload holidayseason-upload.zip into holidayseason/
+4. Right-click the zip → Extract → Extract files here → YES replace when asked
+5. Confirm you see ALL of these in holidayseason/:
+   - index.html AND index.php (same size ~1.4 KB)
+   - assets/index-5kvgd8xG.js (~415 KB — NOT a 1 KB file)
+   - api/ folder (send-welcome.php, subscriber-count.php, etc.)
+   - READ-AFTER-UPLOAD.txt
+6. Open index.html in the editor and check one line:
+   src="/holidayseason/assets/index-5kvgd8xG.js"
+7. Visit https://www.thebluewavefans.com/holidayseason/ — hard refresh (Ctrl+F5 or clear cache on phone)
+
+Quick check pages:
+- Home with menu and ticker
+- Fashion → ONLY → intro + Instagram reel
+
+If still only blue gradient: assets/index-5kvgd8xG.js did not extract — upload
+holidayseason-fix-missing-js.zip OR repeat step 4 with replace.
