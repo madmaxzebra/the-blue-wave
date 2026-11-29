@@ -185,7 +185,7 @@ export const fashionStoresMore: FashionStore[] = [
     tagline: 'Streetwear · fits of the week · Sambil',
     logoLabel: 'BR',
     logoColor: '#c9a227',
-    logoImg: `${base}fashion-media/logos/brandys-gold.png?v=20261127a`,
+    logoImg: `${base}fashion-media/logos/brandys-gold.png?v=20261129logos`,
     logoLarge: true,
     venue: 'Sambil Shopping Mall',
     address: 'Veeris 27, Willemstad, Curaçao',
