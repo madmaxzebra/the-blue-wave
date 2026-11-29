@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execSync } from 'node:child_process'
 
@@ -21,6 +21,22 @@ rmSync(outDir, { recursive: true, force: true })
 mkdirSync(outDir, { recursive: true })
 cpSync(dist, outDir, { recursive: true })
 cpSync(apiSrc, join(outDir, 'api'), { recursive: true })
+
+// Bluehost often serves index.php before index.html. Keep both identical.
+const indexHtml = join(outDir, 'index.html')
+if (existsSync(indexHtml)) {
+  copyFileSync(indexHtml, join(outDir, 'index.php'))
+}
+writeFileSync(
+  join(outDir, 'READ-AFTER-UPLOAD.txt'),
+  [
+    'If the holiday page is blank:',
+    '1. Open index.html in File Manager — script must start with /holidayseason/assets/',
+    '2. index.php must match index.html (this zip updates both).',
+    '3. Hard refresh the site (Ctrl+F5).',
+    '',
+  ].join('\n'),
+)
 
 const ftpDir = join(root, '_ftp-upload')
 rmSync(ftpDir, { recursive: true, force: true })

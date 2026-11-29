@@ -1,4 +1,5 @@
-DirectoryIndex index.html
+# Prefer index.html; index.php is a copy of it for hosts that default to PHP first.
+DirectoryIndex index.html index.php
 Options -Indexes
 
 # Block direct HTTP access to on-disk community JSON (API only).
