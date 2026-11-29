@@ -1,0 +1,7 @@
+Gold logos must keep each brand’s own shape and name.
+
+WRONG: AI image generation with another logo (e.g. Brandy’s) as “style” — that added stars and wrong names.
+
+RIGHT: scripts-holiday-wave/make-gold-logos.py — reads each brand’s original logo file and only changes colour to shiny 3D gold (larger output, same layout).
+
+Max’s own PNG/JPG uploads always win — never overwrite brandys, emilia, soho, victoria, affaire, ONLY, ZARA, Out of the Blue, etc.

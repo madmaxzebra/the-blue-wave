@@ -23,9 +23,7 @@ PUBLIC = ROOT / "the-blue-holiday-wave" / "public"
 # coloured logos on white, where darkness alone would lose the shape.
 LOGOS = [
     (ORIGINALS / "mayas-clothing.png", PUBLIC / "fashion-media/logos/mayas-clothing-gold.png", "colour"),
-    (ORIGINALS / "emilia.jpg", PUBLIC / "fashion-media/logos/emilia-boutique-gold.png"),
-    (ORIGINALS / "soho-boutique.png", PUBLIC / "fashion-media/logos/soho-boutique-gold.png"),
-    (ORIGINALS / "victorias-secret.svg", PUBLIC / "fashion-media/logos/victorias-secret-gold.png"),
+    # emilia / soho / victoria / brandys / affaire — Max’s own 3D art; do not overwrite here.
     (PUBLIC / "taste-media/logos/the-pen-logo.png", PUBLIC / "taste-media/logos/the-pen-gold.png"),
     (PUBLIC / "taste-media/logos/blues-logo.png", PUBLIC / "taste-media/logos/blues-gold.png"),
     (PUBLIC / "taste-media/logos/schooner-logo.png", PUBLIC / "taste-media/logos/schooner-bar-gold.png"),
@@ -59,12 +57,14 @@ LOGOS = [
     (ORIGINALS / "her-and-him.png", PUBLIC / "fashion-media/logos/her-and-him-gold.png", "colour"),
     (ORIGINALS / "korswill.png", PUBLIC / "fashion-media/logos/korswill-gold.png", "colour"),
     (ORIGINALS / "lc-waikiki.svg", PUBLIC / "fashion-media/logos/lc-waikiki-gold.png"),
-    (ORIGINALS / "brandys.png", PUBLIC / "fashion-media/logos/brandys-gold.png", "colour"),
-    (ORIGINALS / "affaire-de-femmes-cropped.png", PUBLIC / "fashion-media/logos/affaire-de-femmes-gold.png", "colour"),
+    # Magazine (shape from brand originals — gold tint only)
+    (ORIGINALS / "amigoe-nieuws.svg", PUBLIC / "magazine-media/logos/amigoe-nieuws-gold.png"),
+    (ORIGINALS / "mammoet-printing-icon-cutout.png", PUBLIC / "magazine-media/logos/mammoet-printing-gold.png", "colour"),
+    (ORIGINALS / "bo-printer.svg", PUBLIC / "magazine-media/logos/bo-printer-gold.png"),
 ]
 
-WORK_WIDTH = 1400
-OUT_MAX_WIDTH = 1000
+WORK_WIDTH = 2000
+OUT_MAX_WIDTH = 1600
 GOLD_STOPS = [
     (0.00, (122, 88, 22)),
     (0.22, (250, 226, 128)),
@@ -155,7 +155,7 @@ def make_gold(src: Path, dst: Path, mode: str = "dark") -> None:
     base = gold_gradient(h, top, bottom)[:, None, :].repeat(w, axis=1)
     light_factor = np.clip(0.55 + 0.6 * shade + detail, 0.25, 1.4)[..., None]
     rgb = base * light_factor
-    spec = np.clip(shade - 0.86, 0, 1) ** 1.5 * 4.0
+    spec = np.clip(shade - 0.82, 0, 1) ** 1.35 * 5.5
     rgb = np.clip(rgb + spec[..., None] * np.array([1.0, 0.96, 0.82]), 0, 1)
 
     # Soft drop shadow for depth on dark backgrounds.
