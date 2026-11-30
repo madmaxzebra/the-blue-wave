@@ -1,0 +1,4 @@
+# Car Lease Caribbean
+# Device-type redirects removed: every address returns the same page (HTTP 200)
+# to all devices. Host stays https://www.carleasecaribbean.com
+DirectoryIndex index.html home.html
