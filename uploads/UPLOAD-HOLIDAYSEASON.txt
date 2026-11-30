@@ -1,10 +1,12 @@
 Blue Holiday Wave — fresh upload zip (countdown fix + claim admin mail)
 
 File: holidayseason-upload.zip (in this uploads folder)
-Built: BLUEHOST_BUILD=1 from branch cursor/photo-audit-fixes-2db2
+Built: BLUEHOST_BUILD=1 from branch cursor/photo-audit-fixes-2db2 (clean zip: rm old zip first, then zip dist only)
 Site: https://www.thebluewavefans.com/holidayseason/
 
 This zip does NOT contain config.php — your live config.php on Bluehost stays untouched.
+
+Why this zip (~50 MB) is smaller than the older one (~68 MB): the old package still had removed restaurants (Bocas, Elevation, etc.), a sponsors folder, extra subscriber PHP files, and two old JavaScript bundles left over. This zip matches today’s app only: real partners, all photos/logos the app uses, one CSS + one JS, and the updated api/*.php files.
 
 What is inside:
 - New home countdown (mobile-friendly flip digits)
@@ -20,7 +22,7 @@ Bluehost File Manager — step by step
 6. When asked to replace existing files, choose Yes / Overwrite all.
 7. Do NOT delete or overwrite api/config.php — if the extractor asks about config.php, keep the existing file on the server.
 8. After extract, you can delete the zip file from the folder to save space.
-9. Quick check: index.html is about 1.4 KB, assets/index-DNTNPEai.js exists, api/admin.php date is today.
+9. Quick check: index.html is about 1.4 KB, assets/index-DNTNPEai.js and index-Cdve1Xjj.css only (no old index-DolsJU7T.js), api/admin.php date is today.
 10. Open https://www.thebluewavefans.com/holidayseason/ and hard refresh on your phone (pull down to refresh or clear cache).
 
 Download zip from GitHub (after push):
