@@ -1,0 +1,16 @@
+Blue Holiday Wave — activate + API combined patch
+====================================================
+Built from git commit f31f47a (exact match to live index-WlUYjbMh.js before edits).
+Only changes: activate/login hints, email username (browser max 120), password min 6,
+Holidays Blue Wave logo on activate/owner/edit headers, plus v3 API PHP files.
+
+1. Open public_html/holidayseason/ in cPanel or FileZilla — NOT inside the api folder.
+
+2. Upload holidayseason-activate-combined.zip here and Extract. You should see index.html,
+   assets/index-Csy87TVN.js, assets/index-CM0zNAiD.css, and api/*.php (no config.php).
+
+3. Do not replace api/config.php or api/data/*. Keep your live photos and partner data.
+   Hard-refresh the site (or clear cache), open an activation link, try your email + 6-letter password.
+
+Rollback: put back yesterday’s index.html and assets/index-WlUYjbMh.js (+ old index-CiXuaHg4.css),
+   or re-extract those from holidayseason-upload.zip only.
