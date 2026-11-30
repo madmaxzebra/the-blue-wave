@@ -1,0 +1,22 @@
+Stay Updated counter fix — launch-ready v2
+==========================================
+Zip: holidayseason-launch-ready-v2.zip (use this one, not the older launch-ready zip)
+
+How the number works now
+------------------------
+Shown count = baseline (12,656 at launch) + each new REAL email that signs up on the holiday home page once.
+Repeats do not add. @example.com and other test addresses do not add. Gmail and normal addresses do add +1.
+
+Reset counter to 12,656 after your own tests (File Manager)
+------------------------------------------------------------
+In bhw-private/community/ (and holidayseason/api/data/ if that copy exists):
+
+1. holiday-subscribers-since-launch.json → set contents to: {"emails":[]}
+
+2. holiday-subscriber-baseline.txt → one line: 12656
+
+3. In your browser on the holiday site: hard refresh (old count may be cached in the page).
+
+The partner Reset button does not change these files.
+
+Upload: extract into public_html/holidayseason/ — keep api/config.php.

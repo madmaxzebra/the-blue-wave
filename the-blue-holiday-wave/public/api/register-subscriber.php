@@ -39,23 +39,6 @@ function subscriber_store_paths(): array
     return $out;
 }
 
-function is_test_subscriber_email(string $email): bool
-{
-    $tests = [
-        'madmax.zebra@gmail.com',
-        'madmax@zebra-onlinedesign.com',
-        'madmax1@zebra-onlinedesign.com',
-        'bluenation@thebluewavefans.com',
-        'verify-test@thebluewavefans.com',
-        'welcome-diagnostic-test@example.com',
-        'welcome-diagnostic-test2@example.com',
-    ];
-    if (in_array($email, $tests, true)) {
-        return true;
-    }
-    return str_ends_with($email, '@example.com') || str_ends_with($email, '@thebluewavefans.com');
-}
-
 /**
  * @return array{path:string,subscribers:list<array<string,mixed>>}|null
  */
@@ -138,7 +121,6 @@ if ($added) {
         if (!save_subscriber_store($store['path'], $subscribers)) {
             fail(500, 'Could not save subscriber.');
         }
-        increment_holiday_subscriber_display_bump();
         $to = trim((string) ($config['ADMIN_EMAIL'] ?? ''));
         if ($to !== '' && filter_var($to, FILTER_VALIDATE_EMAIL)) {
             $subject = 'New Holiday Wave subscriber';
@@ -151,24 +133,13 @@ if ($added) {
     }
 }
 
+$counterAdded = record_holiday_subscriber_signup($email);
 $count = public_subscriber_count_display();
-if ($count === null) {
-    $real = 0;
-    foreach ($subscribers as $row) {
-        if (!is_array($row)) {
-            continue;
-        }
-        $rowEmail = strtolower(trim((string) ($row['email'] ?? '')));
-        if ($rowEmail !== '' && !is_test_subscriber_email($rowEmail)) {
-            $real++;
-        }
-    }
-    $count = 5155 + $real;
-}
 
 echo json_encode([
     'ok' => true,
     'added' => $added,
+    'counterAdded' => $counterAdded,
     'welcomeSent' => false,
     'count' => $count,
     'subscriberCount' => $count,

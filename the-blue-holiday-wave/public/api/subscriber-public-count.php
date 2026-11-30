@@ -1,78 +1,143 @@
 <?php
 declare(strict_types=1);
 
-/** Same total the home-page counter uses (max of Render + Bluehost list). */
-function fetch_json_count(string $url): ?int
+const HOLIDAY_SUBSCRIBER_BASELINE_DEFAULT = 12656;
+
+function is_test_subscriber_email(string $email): bool
 {
-    $ctx = stream_context_create([
-        'http' => [
-            'timeout' => 10,
-            'header' => "Accept: application/json\r\n",
-        ],
-        'ssl' => [
-            'verify_peer' => true,
-            'verify_peer_name' => true,
-        ],
-    ]);
-    $raw = @file_get_contents($url, false, $ctx);
-    if ($raw === false || $raw === '' || $raw[0] === '<') {
-        return null;
+    $email = strtolower(trim($email));
+    $tests = [
+        'madmax.zebra@gmail.com',
+        'madmax@zebra-onlinedesign.com',
+        'madmax1@zebra-onlinedesign.com',
+        'bluenation@thebluewavefans.com',
+        'verify-test@thebluewavefans.com',
+        'welcome-diagnostic-test@example.com',
+        'welcome-diagnostic-test2@example.com',
+    ];
+    if (in_array($email, $tests, true)) {
+        return true;
     }
-    $data = json_decode($raw, true);
-    if (!is_array($data)) {
-        return null;
-    }
-    $value = $data['count'] ?? $data['subscriberCount'] ?? $data['subscribers'] ?? null;
-    if (is_numeric($value)) {
-        $n = (int) $value;
-        return $n >= 0 ? $n : null;
-    }
-    return null;
+    return str_ends_with($email, '@example.com') || str_ends_with($email, '@thebluewavefans.com');
 }
 
-function public_subscriber_count(): ?int
+/** Launch list size (editable via holiday-subscriber-baseline.txt on the server). */
+function holiday_subscriber_baseline(): int
 {
-    $sources = [
-        'https://the-blue-wave.onrender.com/api/subscriber-count',
-        'https://www.thebluewavefans.com/thebluewave-subscribers/count.php',
-    ];
-    $counts = [];
-    foreach ($sources as $source) {
-        $n = fetch_json_count($source);
-        if ($n !== null && $n >= 1000) {
-            $counts[] = $n;
+    $path = data_dir() . '/holiday-subscriber-baseline.txt';
+    if (is_file($path)) {
+        $n = (int) trim((string) @file_get_contents($path));
+        if ($n >= 1000) {
+            return $n;
         }
     }
-    if ($counts === []) {
-        return null;
-    }
-    return max($counts);
+    return HOLIDAY_SUBSCRIBER_BASELINE_DEFAULT;
 }
 
-/** Extra signups on the holiday page that are not in Render yet (keeps the home counter moving). */
-function holiday_subscriber_display_bump(): int
+function holiday_since_launch_path(): string
 {
-    $path = data_dir() . '/holiday-subscriber-bump.txt';
+    return data_dir() . '/holiday-subscribers-since-launch.json';
+}
+
+/**
+ * @return list<string>
+ */
+function holiday_since_launch_emails(): array
+{
+    $path = holiday_since_launch_path();
     if (!is_file($path)) {
-        return 0;
+        return [];
     }
-    $n = (int) trim((string) @file_get_contents($path));
-    return $n >= 0 ? $n : 0;
+    $data = json_decode((string) @file_get_contents($path), true);
+    if (!is_array($data)) {
+        return [];
+    }
+    $raw = $data['emails'] ?? $data;
+    if (!is_array($raw)) {
+        return [];
+    }
+    $out = [];
+    foreach ($raw as $row) {
+        if (is_string($row)) {
+            $e = strtolower(trim($row));
+        } elseif (is_array($row)) {
+            $e = strtolower(trim((string) ($row['email'] ?? '')));
+        } else {
+            continue;
+        }
+        if ($e !== '' && filter_var($e, FILTER_VALIDATE_EMAIL) && !is_test_subscriber_email($e)) {
+            $out[$e] = true;
+        }
+    }
+    return array_keys($out);
 }
 
-function increment_holiday_subscriber_display_bump(): void
+function holiday_since_launch_count(): int
 {
-    $path = data_dir() . '/holiday-subscriber-bump.txt';
-    $n = holiday_subscriber_display_bump() + 1;
-    @file_put_contents($path, (string) $n, LOCK_EX);
+    return count(holiday_since_launch_emails());
 }
 
-/** Number shown on the home page (shared by subscriber-count and register-subscriber). */
-function public_subscriber_count_display(): ?int
+/** True when this signup adds exactly +1 to the public counter (unique real email on the holiday page). */
+function record_holiday_subscriber_signup(string $email): bool
 {
-    $base = public_subscriber_count();
-    if ($base === null) {
-        return null;
+    $email = strtolower(trim($email));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || is_test_subscriber_email($email)) {
+        return false;
     }
-    return $base + holiday_subscriber_display_bump();
+    $path = holiday_since_launch_path();
+    $dir = data_dir();
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
+        return false;
+    }
+    $handle = @fopen($path, 'c+');
+    if ($handle === false || !flock($handle, LOCK_EX)) {
+        return false;
+    }
+    $raw = stream_get_contents($handle);
+    $data = $raw ? json_decode($raw, true) : [];
+    if (!is_array($data)) {
+        $data = [];
+    }
+    $emails = [];
+    foreach (($data['emails'] ?? []) as $row) {
+        if (is_string($row)) {
+            $e = strtolower(trim($row));
+        } elseif (is_array($row)) {
+            $e = strtolower(trim((string) ($row['email'] ?? '')));
+        } else {
+            continue;
+        }
+        if ($e !== '' && !is_test_subscriber_email($e)) {
+            $emails[$e] = gmdate('c');
+        }
+    }
+    if (isset($emails[$email])) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
+    }
+    $emails[$email] = gmdate('c');
+    $list = [];
+    foreach ($emails as $addr => $at) {
+        $list[] = ['email' => $addr, 'createdAt' => $at];
+    }
+    $payload = json_encode(['emails' => $list], JSON_UNESCAPED_UNICODE);
+    if ($payload === false) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return false;
+    }
+    ftruncate($handle, 0);
+    rewind($handle);
+    fwrite($handle, $payload);
+    fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    return true;
+}
+
+/** Number shown on the home page: baseline + unique real signups since launch (not tied to Render max). */
+function public_subscriber_count_display(): int
+{
+    return holiday_subscriber_baseline() + holiday_since_launch_count();
 }
