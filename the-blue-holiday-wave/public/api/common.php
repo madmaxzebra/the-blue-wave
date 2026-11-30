@@ -416,3 +416,99 @@ function too_many(string $bucket, int $limit, int $windowSeconds, string $who): 
     });
 }
 
+/**
+ * Every folder that may hold claims, owners, or content (canonical + legacy copies).
+ *
+ * @return list<string>
+ */
+function all_community_storage_dirs(): array
+{
+    $canonical = data_dir();
+    $dirs = [$canonical];
+    foreach (data_dir_legacy_candidates() as $legacy) {
+        if ($legacy !== '' && $legacy !== $canonical && !in_array($legacy, $dirs, true)) {
+            $dirs[] = $legacy;
+        }
+    }
+    return $dirs;
+}
+
+/** @param callable(array<string, mixed>|array<int, mixed>&): void $change */
+function rewrite_json_store(string $dir, string $name, callable $change): void
+{
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
+        return;
+    }
+    $path = $dir . '/' . $name . '.json';
+    $raw = is_file($path) ? (string) @file_get_contents($path) : '';
+    $data = $raw !== '' ? json_decode($raw, true) : [];
+    if (!is_array($data)) {
+        $data = [];
+    }
+    $change($data);
+    @file_put_contents($path, json_encode($data, JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+
+function delete_dir_recursive(string $dir): void
+{
+    if (!is_dir($dir)) {
+        return;
+    }
+    $items = scandir($dir);
+    if (!is_array($items)) {
+        return;
+    }
+    foreach ($items as $item) {
+        if ($item === '.' || $item === '..') {
+            continue;
+        }
+        $path = $dir . '/' . $item;
+        if (is_dir($path)) {
+            delete_dir_recursive($path);
+        } else {
+            @unlink($path);
+        }
+    }
+    @rmdir($dir);
+}
+
+/**
+ * Full reset for one partner page: all claims, owner login, content overrides, uploads — every storage folder.
+ *
+ * @return array{partner:string,claimsRemoved:int,dirs:int}
+ */
+function reset_partner_for_new_claim(string $partner): array
+{
+    $partner = partner_id($partner);
+    if ($partner === '') {
+        fail(400, 'Unknown page.');
+    }
+    $claimsRemoved = 0;
+    foreach (all_community_storage_dirs() as $dir) {
+        rewrite_json_store($dir, 'claims', function (array &$list) use ($partner, &$claimsRemoved): void {
+            if (!array_is_list($list)) {
+                return;
+            }
+            $before = count($list);
+            $list = array_values(array_filter($list, static function ($row) use ($partner) {
+                return is_array($row) && ($row['partner'] ?? '') !== $partner;
+            }));
+            $claimsRemoved += $before - count($list);
+        });
+        rewrite_json_store($dir, 'owners', function (array &$list) use ($partner): void {
+            if (!array_is_list($list)) {
+                return;
+            }
+            $list = array_values(array_filter($list, static function ($row) use ($partner) {
+                return is_array($row) && ($row['partner'] ?? '') !== $partner;
+            }));
+        });
+        rewrite_json_store($dir, 'content', function (array &$map) use ($partner): void {
+            unset($map[$partner]);
+        });
+    }
+    $uploadDir = __DIR__ . '/uploads/' . $partner;
+    delete_dir_recursive($uploadDir);
+    return ['partner' => $partner, 'claimsRemoved' => $claimsRemoved, 'dirs' => count(all_community_storage_dirs())];
+}
+

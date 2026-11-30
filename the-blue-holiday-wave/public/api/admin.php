@@ -190,6 +190,18 @@ if ($method === 'POST') {
         mutate('reviews', function (array &$list) use ($id) {
             $list = array_values(array_filter($list, fn ($r) => ($r['id'] ?? '') !== $id));
         });
+    } elseif ($action === 'reset_partner') {
+        $claim = find_claim($id);
+        if (!$claim) {
+            flash('That claim was not found.', true);
+        } else {
+            $result = reset_partner_for_new_claim((string) $claim['partner']);
+            flash(
+                'Reset complete for ' . page_name($claim) . ': removed '
+                . (int) $result['claimsRemoved'] . ' claim request(s), the owner account, page edits, and uploaded photos. Updated '
+                . (int) $result['dirs'] . ' data folder(s). The public page is unclaimed again.',
+            );
+        }
     } elseif (in_array($action, ['decide', 'send_approved', 'send_denied', 'revoke'], true)) {
         $claim = find_claim($id);
         if (!$claim) {
@@ -354,6 +366,8 @@ page_start('Blue Holiday Wave - owner dashboard');
         <button type="submit" name="action" value="revoke" class="plain"
           data-confirm="Remove owner access for this page? The owner can no longer log in.">Remove owner access</button>
       <?php endif; ?>
+      <button type="submit" name="action" value="reset_partner" class="plain"
+        data-confirm="FULL RESET for <?= h($c['partnerName'] ?: $c['partner']) ?>? This deletes this claim, any other claims for this page, the owner login, all edits, and owner photos. The page goes back to unclaimed.">Reset page for new claim</button>
     </div>
   </form>
 <?php endforeach; ?>

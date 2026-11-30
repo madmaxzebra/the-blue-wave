@@ -1,0 +1,48 @@
+Blue Holiday Wave — launch audit (plain words) + reset steps for Max
+====================================================================
+
+DOWNLOAD (extract into public_html/holidayseason/, not inside api/)
+---------------------------------------------------------------------
+https://github.com/madmaxzebra/the-blue-wave/raw/cursor/photo-audit-fixes-2db2/uploads/holidayseason-launch-ready.zip
+
+What this zip is: yesterday’s live front-end code (f31f47a) + activate fixes + owner logos + subscriber API v3 + NEW admin button “Reset page for new claim”.
+
+AUDIT — what we tested (local PHP) and checked live (read-only)
+---------------------------------------------------------------
+PASS  Stay Updated counter API responds (live shows 12,656 today).
+PASS  Register API accepts a signup and returns a count (local).
+PASS  Claim form API saves a claim with a claim number (local).
+PASS  Activation link + email as username + 6-letter password (local).
+PASS  Reset button clears claim, owner, edits in ALL data folders (local).
+WARN  Welcome email: the site tries api/send-welcome.php but that file is not in the zip (same as before). Signup still says “check your inbox”; partners may not get an auto-welcome unless send-welcome exists elsewhere on the server.
+WARN  MAIL_FROM on the server: if config.php still uses madmax@zebra-onlinedesign.com, claim and subscriber mails are more likely to land in spam. Change only in api/config.php on Bluehost (not in this zip) to an address on thebluewavefans.com, e.g. hello@thebluewavefans.com — same for MAIL_FROM and envelope.
+OK    Live owner content API empty ({}) after tests — no change made on live.
+OK    Logos: Holidays Blue Wave on admin / activate / owner shell; partner logo on edit, activate, claim box (in last build).
+
+Subscriber counter at WhatsApp launch — what to expect
+------------------------------------------------------
+The home number is the HIGHER of (A) the big Render/Bluehost list (~12,656) and (B) holiday-only extras.
+Test signups with @example.com or many @thebluewavefans.com test addresses do NOT add to the saved list or the holiday bump file.
+Real partner signups after launch will slowly increase the bump file — the big number will stay about 12,656 until Render/list grows.
+Do NOT delete the Render subscriber list to “reset” — that is your real baseline.
+
+RESET before WhatsApp — do this in order
+----------------------------------------
+1. Upload holidayseason-launch-ready.zip to holidayseason/ and Extract. Keep api/config.php as it is (but fix MAIL_FROM there if you can).
+
+2. Open api/admin.php → find SOHO Boutique (BHW-26-40CC8A) → click **Reset page for new claim** → confirm.
+   This removes the claim, owner login, page edits, and owner uploads in BOTH bhw-private/community AND holidayseason/api/data.
+
+3. Repeat **Reset page for new claim** for any other test businesses you tried (each claim card has the button).
+
+4. Things the button does NOT touch (optional cleanup):
+   • api/data/mail.log or bhw-private/community/mail.log — in File Manager: rename to mail.log.old or empty the file (keeps history if you rename).
+   • thebluewave-subscribers list — only remove addresses you know are your own tests; do not wipe the main list.
+   • holiday-subscriber-bump.txt in bhw-private/community — open in editor; set to 0 only if test signups inflated the counter (usually stays 0).
+
+5. Hard-refresh the holiday site. SOHO should look like a fresh unclaimed page; claim box works.
+
+Go / no-go for WhatsApp
+-----------------------
+GO after this zip is on the server, SOHO (and any tests) are reset via admin, and MAIL_FROM is on thebluewavefans.com if possible.
+WAIT if you still need automatic welcome emails — fix send-welcome on the server first or accept that only claim/approval emails matter for the partner rollout.
