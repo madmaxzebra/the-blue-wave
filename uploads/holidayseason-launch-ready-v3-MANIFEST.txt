@@ -1,0 +1,15 @@
+./api/admin.php
+./api/claim-mail.php
+./api/common.php
+./api/community.php
+./api/owner.php
+./api/register-subscriber.php
+./api/subscriber-count.php
+./api/subscriber-public-count.php
+./assets/index-B06FvzAH.css
+./assets/index-BreK76lu.js
+./index.html
+./taste-media/40b-to-the-max-interior.jpg
+./taste-media/40b-to-the-max-patio.jpg
+./taste-media/40b-to-the-max-tv-wall.jpg
+./taste-media/logos/40b-to-the-max-gold.png

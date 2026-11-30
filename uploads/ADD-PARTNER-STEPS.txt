@@ -1,0 +1,15 @@
+How to add another partner (repeatable)
+======================================
+1. Put the logo PNG in the agent store (or send to the agent).
+2. Agent adds media under public/taste-media/ (or fashion-media, etc.) and an entry in the right *Partners.ts file.
+3. Rebuild with BLUEHOST_BUILD=1 on the f31f47a lineage + latest launch fixes.
+4. New zip includes: index.html, assets/*.js, assets/*.css, new media files only, api/*.php (no config.php).
+5. Max extracts into public_html/holidayseason/ — existing photos stay; only new files overwrite or add.
+
+40B To The Max — photo sources (Nov 2026)
+-----------------------------------------
+- Logo: provided by Max (store internal/new-companies/).
+- Interior / TVs / terrace: Fanily partner page https://fanily.nl/en/locaties-fanily-2/sportsbar-40b-curacao/ (photos 40b-1.jpg, 40b-2.jpg, 40b-3.jpg).
+- Address/hours/phone/email: Fanily listing + Dunsguide (B.V. registry).
+- Facebook: https://www.facebook.com/profile.php?id=1426213910941456
+- Not verified: separate website; Wanderlog shows alternate phone +599 9 516 1817 — we used Fanily +599 9 521 7979.

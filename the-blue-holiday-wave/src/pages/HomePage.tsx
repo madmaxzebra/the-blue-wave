@@ -3,13 +3,17 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { FlipDigit } from '../components/FlipDigit'
+import { SponsorTicker } from '../components/SponsorTicker'
+import { StayUpdatedBox } from '../components/StayUpdatedBox'
+import { isStayUpdatedAllowed } from '../lib/stayUpdatedPolicy'
 
 import './HomePage.css'
 
 
 
-/** 10 December 2026, 00:00 America/Curacao (UTC−4, no DST). */
-const LAUNCH_MS = Date.UTC(2026, 11, 10, 4, 0, 0, 0)
+const LAUNCH = new Date('2026-12-10T00:00:00-04:00')
+
+const HERO_LOGO = `${import.meta.env.BASE_URL}holiday-media/holidays-blue-wave-logo.png?v=20261126`
 
 const TOPIC_ICONS = {
   fashion: `${import.meta.env.BASE_URL}holiday-media/icons/fashion-gold.png`,
@@ -25,20 +29,28 @@ function pad(n: number) {
 
 }
 
-function CountUnit({ value, label, threeDigits = false }: { value: number; label: string; threeDigits?: boolean }) {
-  const raw = threeDigits && value >= 100 ? String(Math.min(value, 999)) : pad(Math.min(value, 99))
-  const digits = raw.padStart(threeDigits && value >= 100 ? 3 : 2, '0').split('').slice(-(threeDigits && value >= 100 ? 3 : 2))
+function CountUnit({ value, label }: { value: number; label: string }) {
+
+  const digits = pad(value)
 
   return (
+
     <div className="count__unit">
-      <div className="count__digits" aria-label={`${value} ${label}`}>
-        {digits.map((d, i) => (
-          <FlipDigit key={`${label}-${i}`} digit={d} />
-        ))}
+
+      <div className="count__digits">
+
+        <FlipDigit digit={digits[0]} />
+
+        <FlipDigit digit={digits[1]} />
+
       </div>
+
       <span className="count__label">{label}</span>
+
     </div>
+
   )
+
 }
 
 
@@ -57,7 +69,7 @@ export function HomePage() {
 
 
 
-  const diff = Math.max(0, LAUNCH_MS - now)
+  const diff = Math.max(0, LAUNCH.getTime() - now)
 
   const s = Math.floor(diff / 1000)
 
@@ -77,23 +89,32 @@ export function HomePage() {
 
       <div className="page--home__content">
 
-      <p className="page__kicker">Coming 10 December 2026</p>
+      <p className="page__kicker home__kicker">Curaçao • Holidays Season 2026</p>
 
-      <h2 className="page__title">Holiday season, Blue Wave style</h2>
+      <div className="home__hero">
+        <img
+          className="home__hero-logo"
+          src={HERO_LOGO}
+          alt="The Holidays Blue Wave"
+          width={900}
+          height={783}
+          decoding="async"
+          fetchPriority="high"
+        />
+      </div>
 
-      <p className="page__lead">
+      <p className="home__tagline">Holidays season, Blue Wave style</p>
 
-        Same clean app feeling you know — now focused on Fashion & Lifestyle,
-
-        Real Estate, and Culinary for the holidays in Curaçao.
-
+      <p className="page__lead home__focus">
+        Now focused on Fashion &amp; Lifestyle, Real Estate, and Restaurants &amp; Bars for the
+        holidays in Curaçao.
       </p>
 
-
+      <p className="home__soon">Coming soon!</p>
 
       <div className="count" aria-live="polite" role="timer">
 
-        <CountUnit value={days} label="Days" threeDigits={days >= 100} />
+        <CountUnit value={days} label="Days" />
 
         <CountUnit value={hours} label="Hours" />
 
@@ -103,13 +124,15 @@ export function HomePage() {
 
       </div>
 
+      <SponsorTicker />
 
+      {isStayUpdatedAllowed() ? <StayUpdatedBox /> : null}
 
       <section className="get-app card" aria-label="Get the app">
 
         <p className="page__kicker">Get the app</p>
 
-        <h3>Blue Holiday Wave on your phone</h3>
+        <h3>Holidays Blue Wave on your phone</h3>
 
         <p className="get-app__row">
 
@@ -191,7 +214,7 @@ export function HomePage() {
 
           <div className="topic__copy">
 
-            <strong>Culinary</strong>
+            <strong>Restaurants &amp; Bars</strong>
 
             <span>Partner restaurants and holiday menus</span>
 

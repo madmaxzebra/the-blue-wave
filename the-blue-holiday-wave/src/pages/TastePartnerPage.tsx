@@ -5,9 +5,9 @@ export function TastePartnerPage() {
   return (
     <PartnerDetailPage
       listPath="/taste"
-      listLabel="All restaurants"
-      partnerKind="Culinary partner"
-      noun="restaurant"
+      listLabel="Restaurants & bars"
+      partnerKind="Restaurant & bar partner"
+      noun="restaurant or bar"
       getPartner={getTastePartner}
     />
   )
