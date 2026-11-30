@@ -118,9 +118,20 @@ function login_session(array $owner): string
 
 function good_username(mixed $value): string
 {
-    $name = is_string($value) ? strtolower(trim($value)) : '';
+    $raw = is_string($value) ? trim($value) : '';
+    if ($raw === '') {
+        fail(400, 'Please enter a username or your email address.');
+    }
+    if (filter_var($raw, FILTER_VALIDATE_EMAIL)) {
+        $email = strtolower($raw);
+        if (strlen($email) > 120) {
+            fail(400, 'That email address is too long.');
+        }
+        return $email;
+    }
+    $name = strtolower($raw);
     if (!preg_match('/^[a-z0-9][a-z0-9._-]{2,29}$/', $name)) {
-        fail(400, 'Choose a username of 3 to 30 characters: letters, numbers, dot, dash or underscore.');
+        fail(400, 'Use your email address, or a username of 3 to 30 characters: letters, numbers, dot, dash or underscore.');
     }
     return $name;
 }
@@ -128,11 +139,11 @@ function good_username(mixed $value): string
 function good_password(mixed $value, string $username): string
 {
     $pw = is_string($value) ? $value : '';
-    if (strlen($pw) < 10 || strlen($pw) > 100) {
-        fail(400, 'Choose a password of at least 10 characters.');
+    if (strlen($pw) < 6 || strlen($pw) > 100) {
+        fail(400, 'Choose a password of at least 6 characters (letters and numbers are fine).');
     }
-    if (strtolower($pw) === $username || preg_match('/^(.)\1+$/', $pw) || in_array(strtolower($pw), ['password123', '1234567890', 'qwertyuiop', 'password12'], true)) {
-        fail(400, 'That password is too easy to guess. Please choose another.');
+    if (strtolower($pw) === strtolower($username)) {
+        fail(400, 'Password cannot be the same as your username.');
     }
     return $pw;
 }

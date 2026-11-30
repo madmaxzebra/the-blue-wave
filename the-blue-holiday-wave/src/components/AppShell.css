@@ -67,6 +67,14 @@
   font-weight: 600;
   line-height: 1.15;
 }
+.shell__brand-logo {
+  display: block;
+  width: min(280px, 78vw);
+  height: auto;
+  max-height: 88px;
+  object-fit: contain;
+  object-position: left center;
+}
 .shell__brand span {
   color: var(--gold);
 }

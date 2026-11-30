@@ -30,7 +30,14 @@ export function AppShell() {
       <header className={`shell__top${sectionIcon ? ' shell__top--fashion' : ''}`}>
         <p className="shell__eyebrow">Curaçao · Holiday Season 2026</p>
         <h1 className="shell__brand">
-          The Blue <span>Holiday</span> Wave
+          <img
+            className="shell__brand-logo"
+            src={`${base}holiday-media/holidays-blue-wave-logo.png?v=20261126`}
+            alt="The Blue Holiday Wave"
+            width={280}
+            height={80}
+            decoding="async"
+          />
         </h1>
         {sectionIcon ? (
           <div className="shell__fashion-mark">

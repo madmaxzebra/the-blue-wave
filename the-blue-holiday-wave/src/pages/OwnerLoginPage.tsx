@@ -29,7 +29,7 @@ export function OwnerLoginPage() {
       <p className="page__kicker">Page owners</p>
       <h2 className="page__title">Log in to edit your page</h2>
       <p className="page__lead">
-        Use the username and password you chose when you activated your page.
+        Use the email or username and password you chose when you activated your page.
       </p>
       <form className="owner__card" onSubmit={submit} noValidate>
         <label>

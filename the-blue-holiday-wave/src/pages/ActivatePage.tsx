@@ -31,6 +31,10 @@ export function ActivatePage() {
       setError('The two passwords are not the same.')
       return
     }
+    if (password.length < 6) {
+      setError('Choose a password of at least 6 characters.')
+      return
+    }
     setBusy(true)
     try {
       await ownerApi.activate(token, username, password)
@@ -73,7 +77,7 @@ export function ActivatePage() {
                 maxLength={30}
                 required
               />
-              <small>3 to 30 characters: letters, numbers, dot, dash or underscore.</small>
+              <small>Your email address works, or pick a username (3–30 characters: letters, numbers, dot, dash, underscore).</small>
             </label>
             <label>
               Password
@@ -85,7 +89,7 @@ export function ActivatePage() {
                 maxLength={100}
                 required
               />
-              <small>At least 10 characters. A few words together make a strong password.</small>
+              <small>At least 6 characters. Letters and numbers are enough — special characters are optional.</small>
             </label>
             <label>
               Password again
