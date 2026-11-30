@@ -7,8 +7,9 @@ return [
     'ADMIN_KEY' => '',
     // Where claim requests are emailed to you (leave empty to only store them)
     'ADMIN_EMAIL' => '',
-    // The address the thank-you email to page owners is sent from. Use an address on your own
-    // domain (for example hello@thebluewavefans.com) so it does not land in spam.
+    // The address outgoing mail uses (envelope + From header). Use the SAME domain as the website
+    // (for example hello@thebluewavefans.com) — a different domain often gets blocked or spammed.
+    // Failures are logged to api/data/mail.log and shown on api/admin.php.
     'MAIL_FROM' => '',
     // Public address of the website folder, used in the activation link in the approved email.
     // Leave empty to work it out automatically.

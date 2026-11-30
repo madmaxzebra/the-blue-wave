@@ -256,8 +256,18 @@ foreach ($owners as $o) {
 }
 $counts = ['pending' => 0, 'approved' => 0, 'denied' => 0];
 foreach ($claims as $c) {
-    $counts[$c['status'] ?? 'pending'] = ($counts[$c['status'] ?? 'pending'] ?? 0) + 1;
+    $st = claim_status($c['status'] ?? 'pending');
+    $counts[$st]++;
 }
+$mailLog = mail_log_tail(15);
+$mailFrom = trim((string) ($config['MAIL_FROM'] ?? ''));
+$siteHost = preg_replace('/^www\./i', '', (string) ($_SERVER['HTTP_HOST'] ?? ''));
+$mailFromHost = $mailFrom !== '' && str_contains($mailFrom, '@')
+    ? strtolower((string) substr($mailFrom, strrpos($mailFrom, '@') + 1))
+    : '';
+$mailDomainMismatch = $mailFromHost !== '' && $siteHost !== ''
+    && !str_ends_with(strtolower($siteHost), $mailFromHost)
+    && strcasecmp($mailFromHost, strtolower($siteHost)) !== 0;
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
@@ -277,8 +287,17 @@ page_start('Blue Holiday Wave - owner dashboard');
     <button type="submit" class="plain">Log out</button>
   </form>
 </div>
+<?php if ($counts['pending'] > 0): ?>
+  <div class="flash"><strong><?= (int) $counts['pending'] ?> claim<?= $counts['pending'] === 1 ? '' : 's' ?> waiting</strong> — review below and approve or deny.</div>
+<?php endif; ?>
+
+<?php if ($mailDomainMismatch): ?>
+  <div class="flash bad"><strong>Mail tip:</strong> MAIL_FROM uses <code><?= h($mailFromHost) ?></code> but the site is <code><?= h($siteHost) ?></code>.
+    Shared hosting often blocks or spam-filters that. Use a From address on <code><?= h($siteHost) ?></code> (for example hello@<?= h($siteHost) ?>).</div>
+<?php endif; ?>
+
 <p class="muted">The Blue Holiday Wave &middot;
-  <?= $counts['pending'] ?> waiting &middot; <?= $counts['approved'] ?> approved &middot; <?= $counts['denied'] ?> denied</p>
+  <strong><?= (int) $counts['pending'] ?> waiting</strong> &middot; <?= (int) $counts['approved'] ?> approved &middot; <?= (int) $counts['denied'] ?> denied</p>
 
 <?php if ($flash): ?>
   <div class="flash<?= $flash['bad'] ? ' bad' : '' ?>"><?= h($flash['text']) ?></div>
@@ -287,7 +306,7 @@ page_start('Blue Holiday Wave - owner dashboard');
 <h2>Claim requests (<?= count($claims) ?>)</h2>
 <?php if (!$claims): ?><p class="muted">No requests yet.</p><?php endif; ?>
 <?php foreach ($claims as $c):
-    $status = (string) ($c['status'] ?? 'pending');
+    $status = claim_status($c['status'] ?? 'pending');
     $activated = !empty($c['activatedAt']);
     $partnerOwner = $ownerByPartner[$c['partner']] ?? null;
     ?>
@@ -306,7 +325,9 @@ page_start('Blue Holiday Wave - owner dashboard');
     </p>
     <?php if ($c['message']): ?><p style="margin:.4rem 0 0"><?= nl2br(h($c['message'])) ?></p><?php endif; ?>
     <p class="muted" style="margin:.4rem 0 0">
-      Thank-you email: <?= !empty($c['confirmationSent']) ? 'sent' : 'NOT sent' ?>
+      Alert to you: <?= !empty($c['adminNotified']) ? 'sent' : 'NOT sent' ?>
+      <?php if (!empty($c['adminNotifyError'])): ?> &middot; <span class="err"><?= h((string) $c['adminNotifyError']) ?></span><?php endif; ?>
+      &middot; Thank-you email: <?= !empty($c['confirmationSent']) ? 'sent' : 'NOT sent' ?>
       <?php if (!empty($c['approvedEmailAt'])): ?> &middot; Approved email sent <?= h(ago((string) $c['approvedEmailAt'])) ?><?php endif; ?>
       <?php if (!empty($c['deniedEmailAt'])): ?> &middot; Denied email sent <?= h(ago((string) $c['deniedEmailAt'])) ?><?php endif; ?>
       <?php if ($activated): ?> &middot; Username: <strong><?= h($c['activatedUser'] ?? $partnerOwner) ?></strong>, activated <?= h(ago((string) $c['activatedAt'])) ?><?php endif; ?>
@@ -338,6 +359,13 @@ page_start('Blue Holiday Wave - owner dashboard');
       &middot; <?= count($entry['gallery'] ?? []) ?> extra photos</span>
   </div>
 <?php endforeach; ?>
+
+<h2>Recent mail log</h2>
+<?php if (!$mailLog): ?>
+  <p class="muted">No mail attempts logged yet. After a claim, you should see OK or FAIL lines here.</p>
+<?php else: ?>
+  <pre class="card" style="white-space:pre-wrap;font-size:.82rem;margin:0"><?= h(implode("\n", $mailLog)) ?></pre>
+<?php endif; ?>
 
 <h2>Reviews (<?= count($reviews) ?>)</h2>
 <?php if (!$reviews): ?><p class="muted">No reviews yet.</p><?php endif; ?>

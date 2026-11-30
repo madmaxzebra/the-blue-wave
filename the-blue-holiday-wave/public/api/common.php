@@ -128,6 +128,33 @@ function read_list(string $name): array
     return is_array($list) ? $list : [];
 }
 
+/** Append-only server mail log (api/data/mail.log). Not in git. */
+function mail_log(string $line): void
+{
+    $path = data_dir() . '/mail.log';
+    $row = gmdate('c') . ' ' . preg_replace('/\s+/u', ' ', trim($line)) . "\n";
+    @file_put_contents($path, $row, FILE_APPEND | LOCK_EX);
+}
+
+function mail_log_tail(int $lines = 12): array
+{
+    $path = data_dir() . '/mail.log';
+    if (!is_file($path)) {
+        return [];
+    }
+    $all = @file($path, FILE_IGNORE_NEW_LINES);
+    if (!is_array($all)) {
+        return [];
+    }
+    return array_slice($all, -$lines);
+}
+
+function claim_status(mixed $status): string
+{
+    $s = is_string($status) ? strtolower(trim($status)) : 'pending';
+    return in_array($s, ['pending', 'approved', 'denied'], true) ? $s : 'pending';
+}
+
 /** A unique, easy-to-read claim number such as BHW-26-7F3A9C. Checked against every claim so far. */
 function new_claim_number(): string
 {

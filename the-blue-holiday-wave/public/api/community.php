@@ -123,6 +123,7 @@ if ($action === 'claim') {
         'email' => $email,
         'phone' => $phone,
         'message' => $message,
+        'status' => 'pending',
         'created' => gmdate('c'),
     ];
     mutate('claims', function (array &$list) use ($entry) {
@@ -131,24 +132,26 @@ if ($action === 'claim') {
 
     require_once __DIR__ . '/claim-mail.php';
     $sent = send_claim_confirmation($entry, $config);
-    mutate('claims', function (array &$list) use ($entry, $sent) {
+    $admin = send_admin_claim_notice($entry, $config);
+    mutate('claims', function (array &$list) use ($entry, $sent, $admin) {
         foreach ($list as $i => $row) {
             if (($row['id'] ?? '') === $entry['id']) {
                 $list[$i]['confirmationSent'] = $sent;
+                $list[$i]['adminNotified'] = (bool) ($admin['sent'] ?? false);
+                $list[$i]['adminNotifyAt'] = gmdate('c');
+                if (!($admin['sent'] ?? false) && !empty($admin['error'])) {
+                    $list[$i]['adminNotifyError'] = (string) $admin['error'];
+                }
             }
         }
     });
 
-    $to = (string) ($config['ADMIN_EMAIL'] ?? '');
-    if ($to !== '' && filter_var($to, FILTER_VALIDATE_EMAIL)) {
-        $subject = 'Claim request: ' . ($partnerName ?: $partner);
-        $text = "Someone wants to claim a page on The Blue Holiday Wave.\n\n"
-            . "Page: {$partnerName} ({$partner})\nName: {$ownerName}\nEmail: {$email}\nPhone: {$phone}\n\n{$message}\n";
-        @mail($to, $subject, $text, "Reply-To: {$email}\r\nContent-Type: text/plain; charset=utf-8\r\n");
-    }
-
     http_response_code(201);
-    echo json_encode(['ok' => true, 'confirmationSent' => $sent]);
+    echo json_encode([
+        'ok' => true,
+        'confirmationSent' => $sent,
+        'adminNotified' => (bool) ($admin['sent'] ?? false),
+    ]);
     exit;
 }
 

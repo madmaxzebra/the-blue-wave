@@ -8,7 +8,8 @@ import './HomePage.css'
 
 
 
-const LAUNCH = new Date('2026-12-10T00:00:00-04:00')
+/** 10 December 2026, 00:00 America/Curacao (UTC−4, no DST). */
+const LAUNCH_MS = Date.UTC(2026, 11, 10, 4, 0, 0, 0)
 
 const TOPIC_ICONS = {
   fashion: `${import.meta.env.BASE_URL}holiday-media/icons/fashion-gold.png`,
@@ -24,28 +25,20 @@ function pad(n: number) {
 
 }
 
-function CountUnit({ value, label }: { value: number; label: string }) {
-
-  const digits = pad(value)
+function CountUnit({ value, label, threeDigits = false }: { value: number; label: string; threeDigits?: boolean }) {
+  const raw = threeDigits && value >= 100 ? String(Math.min(value, 999)) : pad(Math.min(value, 99))
+  const digits = raw.padStart(threeDigits && value >= 100 ? 3 : 2, '0').split('').slice(-(threeDigits && value >= 100 ? 3 : 2))
 
   return (
-
     <div className="count__unit">
-
-      <div className="count__digits">
-
-        <FlipDigit digit={digits[0]} />
-
-        <FlipDigit digit={digits[1]} />
-
+      <div className="count__digits" aria-label={`${value} ${label}`}>
+        {digits.map((d, i) => (
+          <FlipDigit key={`${label}-${i}`} digit={d} />
+        ))}
       </div>
-
       <span className="count__label">{label}</span>
-
     </div>
-
   )
-
 }
 
 
@@ -64,7 +57,7 @@ export function HomePage() {
 
 
 
-  const diff = Math.max(0, LAUNCH.getTime() - now)
+  const diff = Math.max(0, LAUNCH_MS - now)
 
   const s = Math.floor(diff / 1000)
 
@@ -100,7 +93,7 @@ export function HomePage() {
 
       <div className="count" aria-live="polite" role="timer">
 
-        <CountUnit value={days} label="Days" />
+        <CountUnit value={days} label="Days" threeDigits={days >= 100} />
 
         <CountUnit value={hours} label="Hours" />
 

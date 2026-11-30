@@ -112,7 +112,67 @@ function deliver_mail(string $to, string $subject, string $text, string $html, a
         return @file_put_contents($debugDir . '/mail-' . date('His') . '-' . bin2hex(random_bytes(3)) . '.eml', $eml) !== false;
     }
 
-    return @mail($to, $encodedSubject, $body, implode("\r\n", $headers), '-f' . $from);
+    $ok = @mail($to, $encodedSubject, $body, implode("\r\n", $headers), '-f' . $from);
+    if ($ok) {
+        mail_log("OK multipart to={$to} from={$from} subject={$subject}");
+    } else {
+        mail_log("FAIL multipart to={$to} from={$from} subject={$subject}");
+    }
+    return $ok;
+}
+
+/** Plain-text alert for the site owner (new claim, etc.). */
+function deliver_plain_mail(string $to, string $subject, string $text, array $config, ?string $replyTo = null): bool
+{
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        mail_log('REJECT invalid mail to address');
+        return false;
+    }
+    $from = mail_from_address($config);
+    $headers = [
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'From: ' . mail_header_text('The Blue Holiday Wave') . " <{$from}>",
+        'X-Auto-Response-Suppress: OOF, AutoReply',
+    ];
+    if ($replyTo !== null && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+        $headers[] = 'Reply-To: ' . $replyTo;
+    }
+    $encodedSubject = mail_header_text($subject);
+    $ok = @mail($to, $encodedSubject, str_replace("\n", "\r\n", $text), implode("\r\n", $headers), '-f' . $from);
+    if ($ok) {
+        mail_log("OK plain to={$to} from={$from} subject={$subject}");
+    } else {
+        mail_log("FAIL plain to={$to} from={$from} subject={$subject}");
+    }
+    return $ok;
+}
+
+/** Email ADMIN_EMAIL when someone submits a claim. Returns [sent, error]. */
+function send_admin_claim_notice(array $claim, array $config): array
+{
+    $to = trim((string) ($config['ADMIN_EMAIL'] ?? ''));
+    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        mail_log('ADMIN skip: ADMIN_EMAIL missing or invalid in config.php');
+        return ['sent' => false, 'error' => 'ADMIN_EMAIL is not set on the server.'];
+    }
+    $page = page_name($claim);
+    $number = claim_number($claim);
+    $subject = 'Claim request: ' . $page;
+    $text = "Someone wants to claim a page on The Blue Holiday Wave.\n\n"
+        . "Claim number: {$number}\n"
+        . "Page: {$page} ({$claim['partner']})\n"
+        . "Name: {$claim['ownerName']}\n"
+        . "Email: {$claim['email']}\n"
+        . "Phone: " . ($claim['phone'] ?: '(none)') . "\n\n"
+        . ($claim['message'] ?: '(no extra message)') . "\n\n"
+        . 'Open the owner dashboard to review: '
+        . rtrim(site_url($config), '/') . '/api/admin.php';
+    $sent = deliver_plain_mail($to, $subject, $text, $config, (string) $claim['email']);
+    return [
+        'sent' => $sent,
+        'error' => $sent ? '' : 'mail() could not send the admin alert (check MAIL_FROM on the same domain as the site, and spam folders).',
+    ];
 }
 
 /** Branded wrapper used by every email. $inner is trusted, already escaped HTML. */
