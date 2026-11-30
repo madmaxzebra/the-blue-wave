@@ -23,3 +23,42 @@ Breeze — Gourmand's Paradise — photo & contact sources (Nov 2026)
 - Website: https://www.breezenumberfive.com/
 - Facebook: https://www.facebook.com/breezenumber5
 - Not verified: public email; breezenumber5.com returns 404 (we use breezenumberfive.com); CuracaoGo shows a different phone — we used +599 9 687 9600 from Facebook / Google-aligned listings.
+
+Bonita Beach Club — identity, photos & contact (Nov 2026)
+--------------------------------------------------------
+- Picked: **Bonita Beach Club** at Mambo Beach Boulevard **units 4 & 5** (bonitacuracao.com/beach-club/). NOT Bonita Cafetaria / other “Bonita” venues elsewhere.
+- Logo: Max store internal/new-companies/bonita-beach-club-logo.png → public/taste-media/logos/bonita-beach-club-gold.png (transparency kept).
+- Photos: official Bonita Beach Club site — slider/01.jpg, uploads/2025/07/05.jpg, 07-682x1024.jpg (bonitacuracao.com/beach-club/).
+- Phone/email/hours: Bonita Beach Club site footer + opening-hours section (+5999 667 8248, info@bonitacuracao.com; bar/kitchen ~09:00–23:00, Fri bar to midnight).
+- Website: https://bonitacuracao.com/beach-club/
+- Facebook: https://www.facebook.com/BonitaBeachClubCuracao (linked from Bonita group site; not used for photos here).
+- Not verified: alternate phone **+599 9 735 1521** on some third-party listings; WhatsApp from +5999 667 8248. Max please confirm which public number to show.
+
+Restaurant El Grill & Mexicano — identity, photos & contact (Nov 2026)
+----------------------------------------------------------------------
+- Picked: **El Grill & Mexicano** at Mambo Beach Boulevard **unit 22** (elgrillmexmambo.com / “Hotel Mambo” location). NOT Corendon buffet or unrelated “El Grill” hotels.
+- Logo: Max store internal/new-companies/el-grill-mexican-logo.png → el-grill-mexicano-gold.png.
+- Photos: official site menu photography only (http://www.elgrillmexmambo.com/rc_images/ — premium menu JPGs). Site has no venue gallery; **not** IslandSpots (blocked from cloud). Menu shots are real venue food photos from the business site.
+- Phone/hours: +599 9 522 5828 from listings aligned with elgrillmexmambo.com; hours **~16:00–22:00** (some listings say 17:00 open).
+- Website: http://www.elgrillmexmambo.com/ (HTTP; HTTPS cert mismatch in curl).
+- Facebook: https://www.facebook.com/elgrillmexicanohotel (public; og:image blocked from cloud — not used).
+- Not verified: exact opening days; public email. Max please confirm dinner hours.
+
+Pirate Bay Beach Club & Restaurant — identity, photos & contact (Nov 2026)
+--------------------------------------------------------------------------
+- Picked: **Pirate Bay** at **Piscadera Bay** (piscaderabeach.com/restaurants/pirate-bay). NOT other “Pirate Bay” names off-island.
+- Logo: Max store pirate-bay-piscadera-logo.png → pirate-bay-gold.png.
+- Photos: Piscadera Beach official gallery CDN (piscaderabeach.com/storage/app/resources/resize/…webp converted to JPG).
+- Phone/email/hours: Piscadera Beach restaurant page (+5999 4610183, piratebay@piscaderabeach.com, **08:00–22:00** daily).
+- Website: https://piscaderabeach.com/restaurants/pirate-bay also https://piratebaycuracao.com
+- Facebook: https://www.facebook.com/piratebaycuracao
+- Not verified: standalone piratebaycuracao.com vs Piscadera portal as primary link — we lead with Piscadera.
+
+Tomatoes Pizza at the Beach — identity, photos & contact (Nov 2026)
+-------------------------------------------------------------------
+- Picked: **Tomatoes** at **Piscadera Bay** (piscaderabeach.com/restaurants/tomatoes). NOT “Tomatoes” pizzerias on other parts of the island.
+- Logo: Max store tomatoes-pizza-beach-logo.png → tomatoes-pizza-beach-gold.png.
+- Photos: Piscadera Beach official gallery (same CDN as Pirate Bay; hashes from tomatoes page HTML).
+- Phone/email/hours: Piscadera page (+5999 5260150, tomatoes@piscaderabeach.com, **12:00–22:00**; lunch special 12:00–15:00 per site).
+- Website: https://piscaderabeach.com/restaurants/tomatoes (tomatoescuracao.com failed SSL from cloud — not used).
+- Not verified: InYourPocket had wrong phone — ignored.
