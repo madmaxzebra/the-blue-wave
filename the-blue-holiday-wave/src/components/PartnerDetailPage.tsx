@@ -109,6 +109,20 @@ export function PartnerDetailPage({
               </a>
             </p>
           ) : null}
+          {partner.facebookUrl ? (
+            <p className="fashion-store__link-wrap">
+              <a className="fashion-store__link" href={partner.facebookUrl} target="_blank" rel="noopener noreferrer">
+                Facebook ↗
+              </a>
+            </p>
+          ) : null}
+          {partner.instagramUrl ? (
+            <p className="fashion-store__link-wrap">
+              <a className="fashion-store__link" href={partner.instagramUrl} target="_blank" rel="noopener noreferrer">
+                Instagram ↗
+              </a>
+            </p>
+          ) : null}
           {partner.mapsUrl ? (
             <p className="fashion-store__link-wrap">
               <a className="fashion-store__link" href={partner.mapsUrl} target="_blank" rel="noopener noreferrer">

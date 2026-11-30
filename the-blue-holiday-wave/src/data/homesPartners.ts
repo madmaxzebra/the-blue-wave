@@ -36,6 +36,8 @@ export type PartnerProfile = {
   openingHours?: string
   websiteUrl?: string
   websiteLabel?: string
+  facebookUrl?: string
+  instagramUrl?: string
   mapsEmbed?: string
   mapsUrl?: string
 }

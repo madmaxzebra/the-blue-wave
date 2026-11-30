@@ -11,7 +11,7 @@ How to add another partner (repeatable)
 - Logo: provided by Max (store internal/new-companies/).
 - Interior / TVs / terrace: Fanily partner page https://fanily.nl/en/locaties-fanily-2/sportsbar-40b-curacao/ (photos 40b-1.jpg, 40b-2.jpg, 40b-3.jpg).
 - Address/hours/phone/email: Fanily listing + Dunsguide (B.V. registry).
-- Facebook: https://www.facebook.com/profile.php?id=1426213910941456
+- Facebook on site: https://www.facebook.com/TotheMaxSportsBarat40B/ (vanity URL; Mambo unit 40B in About).
 - Not verified: separate website; Wanderlog shows alternate phone +599 9 516 1817 — we used Fanily +599 9 521 7979.
 
 Breeze — Gourmand's Paradise — photo & contact sources (Nov 2026)
@@ -21,7 +21,7 @@ Breeze — Gourmand's Paradise — photo & contact sources (Nov 2026)
 - Photos: IslandSpots venue gallery for Breeze Number5 (https://islandspots.io/curacao/venues/breeze-number5) — exterior shows on-site “Gourmand's Paradise” signage; dining/interior shots match Google reviewer photos for this address.
 - Hours / phone / address: curacao.day listing + Facebook page breezenumber5 + breezenumberfive.com.
 - Website: https://www.breezenumberfive.com/
-- Facebook: https://www.facebook.com/breezenumber5
+- Facebook on site: https://www.facebook.com/breezenumber5
 - Not verified: public email; breezenumber5.com returns 404 (we use breezenumberfive.com); CuracaoGo shows a different phone — we used +599 9 687 9600 from Facebook / Google-aligned listings.
 
 Bonita Beach Club — identity, photos & contact (Nov 2026)
@@ -31,18 +31,18 @@ Bonita Beach Club — identity, photos & contact (Nov 2026)
 - Photos: official Bonita Beach Club site — slider/01.jpg, uploads/2025/07/05.jpg, 07-682x1024.jpg (bonitacuracao.com/beach-club/).
 - Phone/email/hours: Bonita Beach Club site footer + opening-hours section (+5999 667 8248, info@bonitacuracao.com; bar/kitchen ~09:00–23:00, Fri bar to midnight).
 - Website: https://bonitacuracao.com/beach-club/
-- Facebook: https://www.facebook.com/BonitaBeachClubCuracao (linked from Bonita group site; not used for photos here).
-- Not verified: alternate phone **+599 9 735 1521** on some third-party listings; WhatsApp from +5999 667 8248. Max please confirm which public number to show.
+- Facebook: https://www.facebook.com/bonitabeachclub/ (href on bonitacuracao.com/beach-club/).
+- Instagram: https://www.instagram.com/bonitabeachclub/ (same official site footer).
+- Phone: **+599 9 667 8248** only (Max Nov 2026 — dropped alternate +599 9 735 1521).
 
 Restaurant El Grill & Mexicano — identity, photos & contact (Nov 2026)
 ----------------------------------------------------------------------
 - Picked: **El Grill & Mexicano** at Mambo Beach Boulevard **unit 22** (elgrillmexmambo.com / “Hotel Mambo” location). NOT Corendon buffet or unrelated “El Grill” hotels.
 - Logo: Max store internal/new-companies/el-grill-mexican-logo.png → el-grill-mexicano-gold.png.
 - Photos: official site menu photography only (http://www.elgrillmexmambo.com/rc_images/ — premium menu JPGs). Site has no venue gallery; **not** IslandSpots (blocked from cloud). Menu shots are real venue food photos from the business site.
-- Phone/hours: +599 9 522 5828 from listings aligned with elgrillmexmambo.com; hours **~16:00–22:00** (some listings say 17:00 open).
+- Phone/hours: +599 9 522 5828; hours **Daily 17:00–22:00** (Max Nov 2026 — conservative).
 - Website: http://www.elgrillmexmambo.com/ (HTTP; HTTPS cert mismatch in curl).
-- Facebook: https://www.facebook.com/elgrillmexicanohotel (public; og:image blocked from cloud — not used).
-- Not verified: exact opening days; public email. Max please confirm dinner hours.
+- Facebook: **not on partner page** — no verifiable official URL from business site; elgrillmexicanohotel could not be confirmed from cloud (login wall).
 
 Pirate Bay Beach Club & Restaurant — identity, photos & contact (Nov 2026)
 --------------------------------------------------------------------------
@@ -50,9 +50,9 @@ Pirate Bay Beach Club & Restaurant — identity, photos & contact (Nov 2026)
 - Logo: Max store pirate-bay-piscadera-logo.png → pirate-bay-gold.png.
 - Photos: Piscadera Beach official gallery CDN (piscaderabeach.com/storage/app/resources/resize/…webp converted to JPG).
 - Phone/email/hours: Piscadera Beach restaurant page (+5999 4610183, piratebay@piscaderabeach.com, **08:00–22:00** daily).
-- Website: https://piscaderabeach.com/restaurants/pirate-bay also https://piratebaycuracao.com
-- Facebook: https://www.facebook.com/piratebaycuracao
-- Not verified: standalone piratebaycuracao.com vs Piscadera portal as primary link — we lead with Piscadera.
+- Website: https://piscaderabeach.com/restaurants/pirate-bay (Max Nov 2026 — Piscadera portal only).
+- Facebook: https://www.facebook.com/piratebaycuracao (page title + Piscadera listing).
+- Instagram: https://www.instagram.com/piratebaycuracao/ (linked on piscaderabeach.com).
 
 Tomatoes Pizza at the Beach — identity, photos & contact (Nov 2026)
 -------------------------------------------------------------------
@@ -60,5 +60,12 @@ Tomatoes Pizza at the Beach — identity, photos & contact (Nov 2026)
 - Logo: Max store tomatoes-pizza-beach-logo.png → tomatoes-pizza-beach-gold.png.
 - Photos: Piscadera Beach official gallery (same CDN as Pirate Bay; hashes from tomatoes page HTML).
 - Phone/email/hours: Piscadera page (+5999 5260150, tomatoes@piscaderabeach.com, **12:00–22:00**; lunch special 12:00–15:00 per site).
-- Website: https://piscaderabeach.com/restaurants/tomatoes (tomatoescuracao.com failed SSL from cloud — not used).
-- Not verified: InYourPocket had wrong phone — ignored.
+- Website: https://piscaderabeach.com/restaurants/tomatoes (Max Nov 2026).
+- Facebook: https://www.facebook.com/TomatoesCuracao (verified title “Tomatoes Pizza at the Beach | Willemstad”; Piscadera page links same).
+- Instagram: https://www.instagram.com/tomatoes_curacao/ (piscaderabeach.com footer).
+
+Six claimable taste partners — social links on site (v6, Nov 2026)
+-------------------------------------------------------------------
+- 40B: Facebook https://www.facebook.com/TotheMaxSportsBarat40B/ (about: Mambo unit 40B). No verified Instagram.
+- Breeze: Website breezenumberfive.com; Facebook https://www.facebook.com/breezenumber5 (about: Penstraat 5). No Instagram on official website.
+- Bonita / El Grill / Pirate / Tomatoes: see sections above.
