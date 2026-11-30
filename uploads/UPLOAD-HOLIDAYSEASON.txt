@@ -1,12 +1,27 @@
-Blue Holiday Wave website upload (LATEST version: real logos and photos in all sections)
+Blue Holiday Wave — fresh upload zip (countdown fix + claim admin mail)
 
-File: holidayseason-upload.zip
-Built from the-blue-holiday-wave (main, commit 7db808d) with BLUEHOST_BUILD=1
-Goes to: thebluewavefans.com/holidayseason/
+File: holidayseason-upload.zip (in this uploads folder)
+Built: BLUEHOST_BUILD=1 from branch cursor/photo-audit-fixes-2db2
+Site: https://www.thebluewavefans.com/holidayseason/
 
-Bluehost File Manager
-1. Open the folder public_html/holidayseason (website_cba6a5f5/holidayseason).
-2. Delete the old holidayseason-upload-cloud.zip and the empty test files (index-curl-test.html, index-test-upload.html).
-3. Upload holidayseason-upload.zip, right-click it, Extract into this same folder, replace existing files.
-4. Check: index.html is about 1.4 KB, .htaccess about 1 KB, and assets/ contains index-DolsJU7T.js.
-5. Open thebluewavefans.com/holidayseason/ and hard refresh (Ctrl+F5).
+This zip does NOT contain config.php — your live config.php on Bluehost stays untouched.
+
+What is inside:
+- New home countdown (mobile-friendly flip digits)
+- Updated api/admin.php, community.php, claim-mail.php, common.php
+- config.sample.php only (reference, not used by the site)
+
+Bluehost File Manager — step by step
+1. Log in to Bluehost → File Manager.
+2. Open your website folder, then public_html/holidayseason (or website_cba6a5f5/holidayseason).
+3. Download a backup copy of api/config.php to your computer first (just in case).
+4. Upload holidayseason-upload.zip into the holidayseason folder (same place as index.html).
+5. Right-click the zip → Extract (or Unzip) into this same holidayseason folder.
+6. When asked to replace existing files, choose Yes / Overwrite all.
+7. Do NOT delete or overwrite api/config.php — if the extractor asks about config.php, keep the existing file on the server.
+8. After extract, you can delete the zip file from the folder to save space.
+9. Quick check: index.html is about 1.4 KB, assets/index-DNTNPEai.js exists, api/admin.php date is today.
+10. Open https://www.thebluewavefans.com/holidayseason/ and hard refresh on your phone (pull down to refresh or clear cache).
+
+Download zip from GitHub (after push):
+https://github.com/madmaxzebra/the-blue-wave/raw/cursor/photo-audit-fixes-2db2/uploads/holidayseason-upload.zip
