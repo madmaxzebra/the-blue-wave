@@ -95,6 +95,123 @@ function in_tree_storage_allowed(string $holidayRoot): bool
 }
 
 /**
+ * All folders that may still hold claims from an older upload (api/data, bhw-private, etc.).
+ *
+ * @return list<string>
+ */
+function data_dir_legacy_candidates(): array
+{
+    $holidayRoot = app_root();
+    $parent = dirname($holidayRoot);
+    $out = [__DIR__ . '/data'];
+    if (in_array(basename($parent), ['public_html', 'www', 'httpdocs', 'htdocs'], true)) {
+        $out[] = dirname($parent) . '/bhw-private/community';
+    }
+    if (in_tree_storage_allowed($holidayRoot)) {
+        $out[] = $holidayRoot . '/storage/community';
+    }
+    $out[] = $holidayRoot . '/public/api/data';
+    $unique = [];
+    foreach ($out as $path) {
+        if ($path !== '' && !in_array($path, $unique, true)) {
+            $unique[] = $path;
+        }
+    }
+    return $unique;
+}
+
+/** @return array<int, array<string, mixed>> */
+function read_json_list_file(string $path): array
+{
+    if (!is_file($path)) {
+        return [];
+    }
+    $list = json_decode((string) @file_get_contents($path), true);
+    return is_array($list) ? $list : [];
+}
+
+/**
+ * Merge list JSON from legacy folders into the canonical dir so admin and claims agree.
+ *
+ * @param list<string> $legacyDirs
+ */
+function merge_data_dir_legacy(string $canonical, array $legacyDirs): void
+{
+    $listNames = ['claims', 'reviews', 'owners'];
+    foreach ($listNames as $name) {
+        $destPath = $canonical . '/' . $name . '.json';
+        $byId = [];
+        foreach (read_json_list_file($destPath) as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $id = (string) ($row['id'] ?? '');
+            if ($id !== '') {
+                $byId[$id] = $row;
+            }
+        }
+        foreach ($legacyDirs as $legacy) {
+            if ($legacy === $canonical || !is_dir($legacy)) {
+                continue;
+            }
+            foreach (read_json_list_file($legacy . '/' . $name . '.json') as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $id = (string) ($row['id'] ?? '');
+                if ($id === '') {
+                    continue;
+                }
+                if (!isset($byId[$id])) {
+                    $byId[$id] = $row;
+                }
+            }
+        }
+        $out = array_values($byId);
+        if ($out !== [] || is_file($destPath)) {
+            @file_put_contents(
+                $destPath,
+                json_encode($out, JSON_UNESCAPED_UNICODE),
+                LOCK_EX,
+            );
+        }
+    }
+
+    foreach ($legacyDirs as $legacy) {
+        if ($legacy === $canonical || !is_dir($legacy)) {
+            continue;
+        }
+        $salt = $legacy . '/.salt';
+        $destSalt = $canonical . '/.salt';
+        if (is_file($salt) && !is_file($destSalt)) {
+            @copy($salt, $destSalt);
+        }
+        foreach (glob($legacy . '/*') ?: [] as $file) {
+            if (!is_file($file)) {
+                continue;
+            }
+            $base = basename($file);
+            if (str_ends_with($base, '.json') || $base === '.salt' || $base === 'mail.log') {
+                continue;
+            }
+            $dest = $canonical . '/' . $base;
+            if (!is_file($dest)) {
+                @rename($file, $dest);
+            }
+        }
+    }
+
+    $guard = $canonical . '/.htaccess';
+    if (!is_file($guard)) {
+        @file_put_contents($guard, "Require all denied\nDeny from all\n");
+    }
+    $apiDataGuard = __DIR__ . '/data/.htaccess';
+    if (is_dir(__DIR__ . '/data') && !is_file($apiDataGuard)) {
+        @file_put_contents($apiDataGuard, "Require all denied\nDeny from all\n");
+    }
+}
+
+/**
  * Sensitive JSON (claims, reviews, owner accounts) lives outside the web root when possible,
  * never under a URL path such as /api/data/.
  */
@@ -129,25 +246,15 @@ function data_dir(): string
         fail(500, 'Storage is not available.');
     }
     @chmod($dir, 0750);
-    $resolved = $dir;
 
-    $legacy = __DIR__ . '/data';
-    if (is_dir($legacy)) {
-        foreach (glob($legacy . '/*') ?: [] as $file) {
-            if (!is_file($file)) {
-                continue;
-            }
-            $name = basename($file);
-            $dest = $dir . '/' . $name;
-            if (!is_file($dest)) {
-                @rename($file, $dest);
-            }
-        }
-        $guard = $legacy . '/.htaccess';
-        if (!is_file($guard)) {
-            @file_put_contents($guard, "Require all denied\nDeny from all\n");
-        }
+    $legacyDirs = data_dir_legacy_candidates();
+    if (!empty($config['DATA_DIR']) && is_string($config['DATA_DIR'])) {
+        $legacyDirs[] = $config['DATA_DIR'];
     }
+    $legacyDirs = array_values(array_unique(array_filter($legacyDirs)));
+    merge_data_dir_legacy($dir, $legacyDirs);
+
+    $resolved = $dir;
     return $resolved;
 }
 
