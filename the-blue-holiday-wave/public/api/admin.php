@@ -22,6 +22,7 @@ const LOGIN_MAX_TRIES = 5;
 const LOGIN_WINDOW_SECONDS = 900;
 const IDLE_LIMIT_SECONDS = 1800;
 const ACTIVATION_DAYS = 14;
+const ADMIN_LOGO = '../holiday-media/holidays-blue-wave-logo.png?v=20261126';
 
 $config = is_file(__DIR__ . '/config.php') ? (include __DIR__ . '/config.php') : [];
 $config = is_array($config) ? $config : [];
@@ -79,7 +80,13 @@ function page_start(string $title): void
         . '.checks input{width:1.15rem;height:1.15rem;vertical-align:-3px;margin-right:.35rem}'
         . '.flash{padding:.7rem 1rem;border-radius:10px;margin:.7rem 0;background:#123a33;border:1px solid #1f7a4d}'
         . '.flash.bad{background:#3a1220;border-color:#8b2344}'
+        . '.admin-brand{display:block;width:min(280px,90vw);height:auto;max-height:88px;object-fit:contain;object-position:left center;margin:0 0 .85rem}'
         . '</style></head><body>';
+}
+
+function admin_brand(): string
+{
+    return '<img class="admin-brand" src="' . h(ADMIN_LOGO) . '" alt="The Holidays Blue Wave" width="280" height="80" decoding="async">';
 }
 
 function page_end(string $nonce): void
@@ -95,7 +102,7 @@ function page_end(string $nonce): void
 function login_form(string $self, string $error = ''): void
 {
     page_start('Owner page - log in');
-    echo '<h1>Owner page</h1><p class="muted">The Blue Holiday Wave</p>';
+    echo admin_brand() . '<h1>Owner dashboard</h1><p class="muted">Log in to manage page claims.</p>';
     if ($error !== '') {
         echo '<p class="err">' . h($error) . '</p>';
     }
@@ -279,6 +286,7 @@ function ago(string $iso): string
 
 page_start('Blue Holiday Wave - owner dashboard');
 ?>
+<?= admin_brand() ?>
 <div class="top">
   <h1>Owner dashboard</h1>
   <form method="post" action="<?= h($self) ?>">

@@ -1,0 +1,11 @@
+Blue Holiday Wave — owner/admin logo patch
+============================================
+Same upload place as the last activate zip: public_html/holidayseason/ (NOT inside api/).
+
+1. Upload holidayseason-owner-logos.zip to holidayseason/ and Extract.
+
+2. Keep api/config.php as it is. This zip only updates index.html, assets/*.js, assets/*.css, and api/*.php.
+
+3. Hard-refresh. Check SOHO (or any partner) claim box and /owner /activate /edit after login.
+
+EOF

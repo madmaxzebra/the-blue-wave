@@ -1,0 +1,26 @@
+holidayseason-owner-logos.zip — contents (extract into public_html/holidayseason/)
+================================================================================
+index.html
+assets/index-CMO15Wpo.js
+assets/index-B06FvzAH.css
+api/admin.php
+api/claim-mail.php
+api/common.php
+api/community.php
+api/owner.php
+api/register-subscriber.php
+api/subscriber-count.php
+api/subscriber-public-count.php
+
+No config.php. No data files. Do not replace api/config.php.
+
+Which page shows which logo (after upload)
+------------------------------------------
+Admin login + dashboard (api/admin.php) — The Holidays Blue Wave logo (holiday-media/holidays-blue-wave-logo.png)
+Activate (/activate/…) — Shell: Holidays Blue Wave; page body: that partner’s logo (e.g. SOHO)
+Owner login (/owner) — Shell: Holidays Blue Wave only (no partner — you have not logged in yet)
+Edit (/edit) — Shell: Holidays Blue Wave; page body: your business logo
+Partner page + claim box — Top of page: partner logo (unchanged); claim section: same partner logo again above “Claim this page”
+Public home & section pages — Unchanged (no new files in this zip except JS/CSS)
+
+Built from git f31f47a (live index-WlUYjbMh.js lineage) plus prior activate fixes.
