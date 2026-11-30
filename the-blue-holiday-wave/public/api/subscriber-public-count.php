@@ -48,3 +48,31 @@ function public_subscriber_count(): ?int
     }
     return max($counts);
 }
+
+/** Extra signups on the holiday page that are not in Render yet (keeps the home counter moving). */
+function holiday_subscriber_display_bump(): int
+{
+    $path = data_dir() . '/holiday-subscriber-bump.txt';
+    if (!is_file($path)) {
+        return 0;
+    }
+    $n = (int) trim((string) @file_get_contents($path));
+    return $n >= 0 ? $n : 0;
+}
+
+function increment_holiday_subscriber_display_bump(): void
+{
+    $path = data_dir() . '/holiday-subscriber-bump.txt';
+    $n = holiday_subscriber_display_bump() + 1;
+    @file_put_contents($path, (string) $n, LOCK_EX);
+}
+
+/** Number shown on the home page (shared by subscriber-count and register-subscriber). */
+function public_subscriber_count_display(): ?int
+{
+    $base = public_subscriber_count();
+    if ($base === null) {
+        return null;
+    }
+    return $base + holiday_subscriber_display_bump();
+}

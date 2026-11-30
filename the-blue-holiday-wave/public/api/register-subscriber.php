@@ -138,6 +138,7 @@ if ($added) {
         if (!save_subscriber_store($store['path'], $subscribers)) {
             fail(500, 'Could not save subscriber.');
         }
+        increment_holiday_subscriber_display_bump();
         $to = trim((string) ($config['ADMIN_EMAIL'] ?? ''));
         if ($to !== '' && filter_var($to, FILTER_VALIDATE_EMAIL)) {
             $subject = 'New Holiday Wave subscriber';
@@ -150,7 +151,7 @@ if ($added) {
     }
 }
 
-$count = public_subscriber_count();
+$count = public_subscriber_count_display();
 if ($count === null) {
     $real = 0;
     foreach ($subscribers as $row) {
@@ -163,8 +164,6 @@ if ($count === null) {
         }
     }
     $count = 5155 + $real;
-} elseif ($added && !is_test_subscriber_email($email)) {
-    $count += 1;
 }
 
 echo json_encode([
