@@ -4,9 +4,11 @@ Claims admin + mail alerts + register counter + merge old claim data paths.
 Does NOT touch the front end, logos, api/config.php, or JSON data files themselves
 (but on first load it merges claims from api/data into bhw-private if needed).
 
-1. Open public_html/holidayseason/ in cPanel or FileZilla.
+1. Open public_html/holidayseason/ in cPanel or FileZilla (NOT inside the api folder).
 
-2. Upload holidayseason-api-fix.zip, Extract, overwrite all listed api/*.php files.
+2. Upload holidayseason-api-fix.zip here and Extract. You should get holidayseason/api/admin.php
+   (if you see holidayseason/api/api/ instead, delete that api/api folder and extract again
+   from holidayseason, not from inside api).
 
 3. Do not replace api/config.php. Keep ADMIN_EMAIL and MAIL_FROM on thebluewavefans.com.
    Open admin.php — claims should reappear. Test Stay Updated counter + a claim.
