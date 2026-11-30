@@ -1,0 +1,14 @@
+Blue Holiday Wave — API-only patch (claim counter + owner email alerts)
+=====================================================================
+Does NOT touch the front end, logos, or api/config.php or api/data/*.
+
+1. In cPanel File Manager (or FileZilla), open the folder:
+   public_html/holidayseason/
+
+2. Upload holidayseason-api-fix.zip here, then Extract. Overwrite when asked
+   (only api/*.php files change).
+
+3. Leave api/config.php as it is. In config.php you need ADMIN_EMAIL and MAIL_FROM
+   on the same domain as the site (e.g. hello@thebluewavefans.com).
+   Test: submit a claim, then open .../holidayseason/api/admin.php — counts should
+   update and Recent mail log should show OK or FAIL lines.
