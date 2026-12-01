@@ -1,6 +1,13 @@
-# carleasecaribbean.com .htaccess
+# carleasecaribbean.com (web root mirror)
 
-- `.htaccess` is the new web-root file (device-type redirects removed).
-- `htaccess.original.txt` is the live file as downloaded on 2026-11-30, kept as the backup.
-- `sitemap-clc.xml`, `robots.txt`, the www host and the `/dutch/phone/` pages were not changed.
-  The `/dutch/phone/` canonicals already point to the `/dutch/*.html` pages on www, which now return 200 for all devices.
+Files ready for the live hoofdmap (site root) on h72.mijn.host.
+
+## Changes (Dec 2026, Marc follow-up)
+- `.htaccess` — device-type HTTP redirects removed (earlier).
+- Desktop EN + NL HTML — Muse JavaScript phone redirect and media-alternate phone links removed so Googlebot mobile stays on the desktop URL.
+- Canonical tags added/aligned to match `sitemap-clc.xml` (`https://www.carleasecaribbean.com/...`).
+- `/phone/` and `/dutch/phone/` canonicals point at the desktop equivalents in the sitemap.
+- `sitemap-clc.xml` and `robots.txt` rebuilt with all URLs on `https://www.carleasecaribbean.com` (Marc had no attachment; rebuilt from his prior non-www sitemap).
+
+## Do not upload
+- `README.md`, `htaccess.original.txt` (backup only).
