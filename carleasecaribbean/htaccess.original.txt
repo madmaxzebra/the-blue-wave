@@ -1,0 +1,41 @@
+# Car Lease Caribbean — mobile visitors to phone/ layout
+# IMPORTANT: paths start with / (absolute). Without this, Bluehost redirects break.
+DirectoryIndex index.html home.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{QUERY_STRING} (^|&)desktop=1(&|$) [NC]
+RewriteRule ^ - [L]
+RewriteCond %{HTTP_COOKIE} devicelock=desktop [NC]
+RewriteRule ^ - [L]
+RewriteCond %{REQUEST_URI} /phone/ [NC]
+RewriteRule ^ - [L]
+
+RewriteCond %{HTTP_USER_AGENT} (Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera\sMini|Mobile) [NC]
+RewriteRule ^ - [E=CLC_MOBILE:1]
+
+# Homepage entry URLs are NOT redirected — Google must see desktop pages (Dutch links).
+
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^services\.html$ /phone/services.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^quote-request\.html$ /phone/quote-request.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^contact\.html$ /phone/contact.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^for-sale\.html$ /phone/for-sale.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^dutch/index\.html$ /dutch/phone/index.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^dutch/contact\.html$ /dutch/phone/contact.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^dutch/offerte-aanvraag\.html$ /dutch/phone/offerte-aanvraag.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^dutch/services\.html$ /dutch/phone/services.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^dutch/te-koop\.html$ /dutch/phone/te-koop.html [R=302,L,QSA]
+RewriteCond %{ENV:CLC_MOBILE} ^1$
+RewriteRule ^dutch/?$ /dutch/phone/index.html [R=302,L,QSA]
+</IfModule>
