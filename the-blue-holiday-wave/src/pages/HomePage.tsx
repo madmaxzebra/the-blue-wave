@@ -11,7 +11,7 @@ import './HomePage.css'
 
 
 
-const LAUNCH = new Date('2026-12-10T00:00:00-04:00')
+const LAUNCH = new Date('2026-12-15T00:00:00-04:00')
 
 const HERO_LOGO = `${import.meta.env.BASE_URL}holiday-media/holidays-blue-wave-logo.png?v=20261126`
 
