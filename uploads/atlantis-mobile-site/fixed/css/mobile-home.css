@@ -1,5 +1,6 @@
-/* Homepage mobile fix — keeps Muse desktop layout, scales to screen width */
-.agc-mobile-nav {
+/* Homepage: native mobile landing (max-width 1159px); desktop keeps Muse #page */
+
+.agc-mobile-landing {
   display: none;
 }
 
@@ -15,88 +16,114 @@
     min-width: 0 !important;
     width: 100% !important;
     max-width: 100vw !important;
+    overflow-x: hidden;
   }
 
   body {
     min-width: 0 !important;
     overflow-x: hidden;
-    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-  }
-
-  /* Fixed bar sits outside scaled #page — reliable taps on iOS/Android */
-  .agc-mobile-nav {
-    display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2147483646;
+    width: 100%;
+    max-width: 100vw;
     margin: 0;
     padding: 0;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(12, 28, 52, 0.97);
-    border-top: 2px solid #c9a227;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
-    pointer-events: auto;
-    touch-action: manipulation;
-    -webkit-user-select: none;
-    user-select: none;
   }
 
-  .agc-mobile-nav__link {
-    flex: 1 1 50%;
+  /* Muse 1160px canvas — off-screen on phones (no scale, no horizontal scroll) */
+  #page,
+  .css_verticalspacer .verticalspacer {
+    display: none !important;
+  }
+
+  .agc-mobile-landing {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    background: #0c1c34;
+    color: #fff;
+    box-sizing: border-box;
+  }
+
+  .agc-mobile-landing__hero {
+    flex: 0 0 auto;
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .agc-mobile-landing__hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 42vh;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .agc-mobile-landing__panel {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+  }
+
+  .agc-mobile-landing__logo {
+    display: block;
+    width: min(160px, 42vw);
+    height: auto;
+    margin-bottom: 0.25rem;
+  }
+
+  .agc-mobile-landing__btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 56px;
-    padding: 12px 16px;
-    color: #fff;
+    width: 100%;
+    max-width: 22rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 1.25rem;
+    border: 2px solid #c9a227;
+    border-radius: 6px;
+    background: #c9a227;
+    color: #0c1c34;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 17px;
+    font-size: 1.125rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
+    text-align: center;
+    box-sizing: border-box;
     -webkit-tap-highlight-color: rgba(201, 162, 39, 0.35);
     touch-action: manipulation;
   }
 
-  .agc-mobile-nav__link + .agc-mobile-nav__link {
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  .agc-mobile-landing__btn--alt {
+    background: transparent;
+    color: #fff;
   }
 
-  .agc-mobile-nav__link:active,
-  .agc-mobile-nav__link:focus-visible {
-    background: rgba(201, 162, 39, 0.25);
+  .agc-mobile-landing__btn:active,
+  .agc-mobile-landing__btn:focus-visible {
     outline: none;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.45);
   }
 
-  #page {
-    width: 1160px !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    transform-origin: top center;
-    -webkit-transform: scale(calc(100vw / 1160));
-    transform: scale(calc(100vw / 1160));
-    /* Match layout height to scaled visual box (helps some WebKit hit-testing) */
-    margin-bottom: calc(750px * (100vw / 1160) - 750px);
+  .agc-mobile-landing__btn--alt:active,
+  .agc-mobile-landing__btn--alt:focus-visible {
+    background: rgba(201, 162, 39, 0.18);
   }
+}
 
-  #page a.nonblock,
-  #page a.block,
-  #page .pointer_cursor {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(201, 162, 39, 0.2);
-  }
-
-  #page img {
-    pointer-events: none;
-  }
-
-  .css_verticalspacer .verticalspacer {
-    height: calc((100vh - 649px) * (100vw / 1160));
-    min-height: 0;
+@media screen and (min-width: 1160px) {
+  .agc-mobile-landing {
+    display: none !important;
   }
 }
