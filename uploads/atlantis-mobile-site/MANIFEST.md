@@ -59,6 +59,10 @@ Upload every file under `fixed/` preserving paths (31 pages + 3 CSS).
 
 Use `atlantis-mobile-site-upload.zip` in repo `uploads/atlantis-mobile-site/` (contents of `fixed/` at zip root).
 
+## Live check (30 Dec 2025)
+
+If the site still looks wrong after upload, read **`LIVE-DIAGNOSIS.md`**. Quick verify: `https://www.atlantisgamingcorporation.com/css/mobile-home.css` must return **200** (not 404), and home `index.html` `last-modified` must be newer than Jan 2025.
+
 ## Live issues addressed
 
 - Missing viewport on desktop Muse pages
