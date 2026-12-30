@@ -1,0 +1,25 @@
+/* Homepage mobile fix — keeps Muse desktop layout, scales to screen width */
+@media screen and (max-width: 1159px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 0 !important;
+    overflow-x: hidden;
+  }
+
+  #page {
+    width: 1160px !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    transform-origin: top center;
+    transform: scale(calc(100vw / 1160));
+  }
+
+  .css_verticalspacer .verticalspacer {
+    height: calc((100vh - 649px) * (100vw / 1160));
+    min-height: 0;
+  }
+}

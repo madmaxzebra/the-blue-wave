@@ -1,0 +1,24 @@
+/* Site-wide mobile fix — scales Muse #page to viewport (desktop layout preserved) */
+@media screen and (max-width: 1179px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 0 !important;
+    overflow-x: hidden;
+  }
+
+  #page {
+    width: calc(var(--muse-scale, 960) * 1px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    transform-origin: top center;
+    transform: scale(calc(100vw / var(--muse-scale, 960)));
+  }
+
+  .css_verticalspacer .verticalspacer {
+    min-height: 0;
+  }
+}
