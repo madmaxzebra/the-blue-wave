@@ -1,0 +1,7 @@
+# robots.txt — carleasecaribbean.com
+# Updated for www host (Marc / Rob, Dec 2026)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.carleasecaribbean.com/sitemap-clc.xml
